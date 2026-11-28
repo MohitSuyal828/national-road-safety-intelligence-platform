@@ -1,0 +1,36 @@
+parameter_group,name,value,analyst_choice,description
+dimension,FB,reported_fatalities,True,"Fatality burden: reported deaths, 2024"
+dimension,AB,reported_accidents,True,"Accident burden: reported accidents, 2024 (down-weighted: counts are not comparable across states)"
+dimension,RC,chg_pct_base_to_ref,True,Recent change: % change in reported deaths 2022-2024 (scored only if 2022 deaths >= 100)
+dimension,PA,deaths_per_100000_population,True,"Population-adjusted: deaths per 100,000 projected residents (1 July denominator), 2024"
+base_weight,FB,0.35,True,"Analyst judgement: deaths and per-capita deaths carry most weight; accident counts carry least because the reported fatality-to-accident ratio varies ~12-fold across states, which suggests non-comparable recording; recent change gets a moderate weight because it rests on two annual counts."
+base_weight,AB,0.15,True,"Analyst judgement: deaths and per-capita deaths carry most weight; accident counts carry least because the reported fatality-to-accident ratio varies ~12-fold across states, which suggests non-comparable recording; recent change gets a moderate weight because it rests on two annual counts."
+base_weight,RC,0.2,True,"Analyst judgement: deaths and per-capita deaths carry most weight; accident counts carry least because the reported fatality-to-accident ratio varies ~12-fold across states, which suggests non-comparable recording; recent change gets a moderate weight because it rests on two annual counts."
+base_weight,PA,0.3,True,"Analyst judgement: deaths and per-capita deaths carry most weight; accident counts carry least because the reported fatality-to-accident ratio varies ~12-fold across states, which suggests non-comparable recording; recent change gets a moderate weight because it rests on two annual counts."
+rule_threshold,top_quantile,0.75,True,Top quartile on a dimension counts as a 'hit'; Tier = number of hits.
+rule_threshold,tier1_min_hits,3,True,Top quartile on a dimension counts as a 'hit'; Tier = number of hits.
+rule_threshold,tier2_min_hits,2,True,Top quartile on a dimension counts as a 'hit'; Tier = number of hits.
+rule_threshold,tier3_min_hits,1,True,Top quartile on a dimension counts as a 'hit'; Tier = number of hits.
+threshold_sensitivity_quantile,top_quantile_alt,0.6667,True,alternative cut-off tested
+threshold_sensitivity_quantile,top_quantile_alt,0.8,True,alternative cut-off tested
+alternative_weights,equal,"{""FB"": 0.25, ""AB"": 0.25, ""RC"": 0.25, ""PA"": 0.25}",True,alternative weight set for rank-stability test
+alternative_weights,burden_heavy,"{""FB"": 0.45, ""AB"": 0.25, ""RC"": 0.1, ""PA"": 0.2}",True,alternative weight set for rank-stability test
+alternative_weights,rate_heavy,"{""FB"": 0.2, ""AB"": 0.1, ""RC"": 0.2, ""PA"": 0.5}",True,alternative weight set for rank-stability test
+alternative_weights,no_accident_count,"{""FB"": 0.4, ""AB"": 0.0, ""RC"": 0.2, ""PA"": 0.4}",True,alternative weight set for rank-stability test
+alternative_weights,change_heavy,"{""FB"": 0.25, ""AB"": 0.1, ""RC"": 0.4, ""PA"": 0.25}",True,alternative weight set for rank-stability test
+monte_carlo,draws,10000,True,random-weight stability test setting
+monte_carlo,seed,42,True,random-weight stability test setting
+monte_carlo,distribution,"Dirichlet(1,1,1,1) over the four weights",True,random-weight stability test setting
+monte_carlo,stable_top10_min_frequency,0.8,True,random-weight stability test setting
+monte_carlo,stable_outside_top10_max_frequency,0.2,True,random-weight stability test setting
+monte_carlo,top_n,10,True,random-weight stability test setting
+data_confidence_flag,note,"""Confidence is reported SEPARATELY. It never changes a burden indicator or the screening score. Low confidence is not low burden.""",True,separate from burden; never alters score
+data_confidence_flag,small_count_deaths_lt,100,True,separate from burden; never alters score
+data_confidence_flag,ratio_outlier_iqr_multiplier,1.5,True,separate from burden; never alters score
+data_confidence_flag,boundary_change_units,"[""Jammu & Kashmir"", ""Ladakh"", ""Dadra & Nagar Haveli and Daman & Diu""]",True,separate from burden; never alters score
+data_confidence_flag,small_unit_population_method_units,"[""Goa"", ""Chandigarh"", ""Puducherry"", ""Andaman & Nicobar Islands"", ""Lakshadweep"", ""Dadra & Nagar Haveli and Daman & Diu"", ""Ladakh""]",True,separate from burden; never alters score
+data_confidence_flag,small_unit_population_method_source,"""NCP 2019 report: Goa and the UTs were projected by a mathematical method; Ladakh is a residual of J&K State minus J&K (UT).""",True,separate from burden; never alters score
+data_confidence_flag,reporting_format_change_units,"[""West Bengal""]",True,separate from burden; never alters score
+data_confidence_flag,reporting_format_change_source,"""MoRTH 'Road Accidents in India 2024', Section 10 (para 15 of Executive Summary): West Bengal and Durgapur-Asansol 2024 data were recast from aggregated e-DAR data (mirror copy read; morth.gov.in not opened).""",True,separate from burden; never alters score
+data_confidence_flag,confidence_levels,"{""High"": ""0 deductions"", ""Medium"": ""1 deduction"", ""Low"": ""2 or more deductions""}",True,separate from burden; never alters score
+min_base_deaths_for_change_scoring,min_base_deaths,100,True,change scored only when base-year deaths >= this value

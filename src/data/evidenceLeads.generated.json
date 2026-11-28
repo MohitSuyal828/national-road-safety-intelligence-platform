@@ -1,0 +1,1731 @@
+[
+ {
+  "id": "EL-F09",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F09",
+  "derived": false,
+  "category": "Reporting consistency",
+  "kind": "investigate",
+  "title": "Reported accidents in Nagaland fall ~83% between 2021 and 2024 while deaths do not",
+  "geography": "Nagaland",
+  "state": "Nagaland",
+  "period": "2021-2024",
+  "observed": {
+   "evidence": "Accidents 746 (2021) -> 129 (2024); deaths 55 -> 62",
+   "calculation": "(129/746-1)*100",
+   "series": [
+    {
+     "year": 2020,
+     "accidents": 500,
+     "deaths": 53
+    },
+    {
+     "year": 2021,
+     "accidents": 746,
+     "deaths": 55
+    },
+    {
+     "year": 2022,
+     "accidents": 489,
+     "deaths": 73
+    },
+    {
+     "year": 2023,
+     "accidents": 303,
+     "deaths": 86
+    },
+    {
+     "year": 2024,
+     "accidents": 129,
+     "deaths": 62
+    }
+   ]
+  },
+  "interpretation": "Reported accidents fall sharply while reported deaths do not. A drop that large with no matching drop in deaths is more consistent with a change in recording or completeness than with a real safety change, but this is unverified.",
+  "confidence": {
+   "label": "High (observed); Low (cause)",
+   "checks": [
+    {
+     "id": "V010",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=487,707; reported=487,707; diff=0",
+     "status": "PASS"
+    },
+    {
+     "id": "V023",
+     "check": "Spread of 2024 reported fatality-to-accident ratio across states",
+     "result": "min 7.9 (Kerala), max 93.2 (Mizoram); ratio of extremes 11.7x",
+     "status": "WARNING"
+    },
+    {
+     "id": "V018",
+     "check": "Supplied rankings match recomputed rankings",
+     "result": "blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Looks like a change in recording practice or data completeness rather than a real safety change - unverified",
+  "verificationQuestion": "Did Nagaland's reporting coverage, classification or recording practice change between 2021 and 2024?",
+  "recommendation": "Ask the state's reporting authority for its recording procedure and any change in format, coverage or software between 2021 and 2024.",
+  "decisionUse": "Example of why accident counts need provenance review",
+  "featured": true
+ },
+ {
+  "id": "EL-F17",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F17",
+  "derived": false,
+  "category": "Cities",
+  "kind": "investigate",
+  "title": "Leading cities among the 50 listed (2024): accidents Delhi, Bengaluru, Jabalpur; deaths Delhi, Bengaluru, Jaipur; injuries Delhi, Jabalpur, Bengaluru",
+  "geography": "50 million-plus cities (MoRTH Section 6; not all Indian cities)",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "Accidents: Delhi (5,657), Bengaluru (4,769), Jabalpur (3,928), Hyderabad (3,785); Killed: Delhi (1,551), Bengaluru (894), Jaipur (860), Raipur (594); Injured: Delhi (5,224), Jabalpur (4,720), Bengaluru (4,022)",
+   "calculation": "city counts 2024",
+   "series": null
+  },
+  "interpretation": "These cities lead the 50-city list on recorded counts. Counts scale with population and city boundaries, and no city population is available here.",
+  "confidence": {
+   "label": "High (counts) / Low (representativeness)",
+   "checks": [
+    {
+     "id": "V038",
+     "check": "Coverage",
+     "result": "50 'million-plus' cities (catalogue description; MoRTH report Section 6). National share = 16.8% of accidents, 9.7% of deaths (2024); city boundary definition and census vintage not seen",
+     "status": "WARNING"
+    },
+    {
+     "id": "V040",
+     "check": "Overlap with state totals",
+     "result": "Delhi city = Delhi state in both accidents (5,657) and killed (1,551) in 2024; Chandigarh city = Chandigarh UT (169 / 75)",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-cities-accidents-fatalities.csv",
+    "reportTable": "MoRTH report Section 6 / Table 6.2 (p.79) (table not read)",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/ac75369a-d065-463a-941e-702c6943e796",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "City boundary/census vintage not seen; Asansol-Durgapur 2024 recast from e-DAR aggregates; Delhi and Chandigarh equal their UT totals; no city population so no rates; city boundaries (municipal vs urban agglomeration) unknown",
+  "verificationQuestion": "Are city boundaries (municipal or urban agglomeration) consistent across cities?",
+  "recommendation": "Use as an attention list only. Obtain city boundaries and populations before comparing.",
+  "decisionUse": "City-level attention list only",
+  "featured": false
+ },
+ {
+  "id": "EL-F18",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F18",
+  "derived": false,
+  "category": "Cities",
+  "kind": "investigate",
+  "title": "City death-per-accident ratios range widely, mirroring the state-level reporting pattern",
+  "geography": "50 cities",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "Lowest: Kochi 5.4, Kozhikode 6.5, Kannur 7.3; highest: Jamshedpur 67.8, Amritsar 70.3, Ludhiana 78.6",
+   "calculation": "killed/accidents x 100",
+   "series": null
+  },
+  "interpretation": "Death-per-accident ratios differ widely between cities, mirroring the state-level pattern. This points at recording differences.",
+  "confidence": {
+   "label": "Medium",
+   "checks": [
+    {
+     "id": "V038",
+     "check": "Coverage",
+     "result": "50 'million-plus' cities (catalogue description; MoRTH report Section 6). National share = 16.8% of accidents, 9.7% of deaths (2024); city boundary definition and census vintage not seen",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-cities-accidents-fatalities.csv",
+    "reportTable": "MoRTH report Section 6 / Table 6.2 (p.79) (table not read)",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/ac75369a-d065-463a-941e-702c6943e796",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Same reporting caveats as F06",
+  "verificationQuestion": "Do the cities at each extreme use different thresholds for registering non-fatal accidents?",
+  "recommendation": "Treat as a data-consistency flag and ask city police units about recording practice.",
+  "decisionUse": "Treat as a data-consistency flag",
+  "featured": false
+ },
+ {
+  "id": "EL-F10",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F10",
+  "derived": false,
+  "category": "Collision & behaviour",
+  "kind": "investigate",
+  "title": "Rear-end (hit from back) is the largest recorded collision type on accidents, deaths and injuries; hit-and-run is second on deaths and over-represented in deaths relative to accidents",
+  "geography": "All India",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "Accidents: Rear-end (hit from back) 113,907 (23.4%); Deaths: Rear-end (hit from back) 37,404 (21.1%); Injuries: Rear-end (hit from back) 110,160",
+   "calculation": "category value / total (487,707 accidents; 177,175 killed; 471,441 injured)",
+   "series": null
+  },
+  "interpretation": "Rear-end collisions are the largest recorded category. 'Others' is also large and undefined, so the ranking depends on how crashes are classified.",
+  "confidence": {
+   "label": "High (counts reconcile to totals)",
+   "checks": [
+    {
+     "id": "V066",
+     "check": "Mutual exclusivity of categories",
+     "result": "Category sums equal total => treated as a single-assignment classification per accident (inferred, not documented). 'Others' 14-16% of accidents",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-type-of-collision.csv",
+    "reportTable": "MoRTH report Table 1.5 (p.11); Annexure 20",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/f081a83c-a857-4a2d-82b3-c28103707df2",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "'Hit and run' and 'Others' definitions not supplied; categories inferred to be single-assignment; 'Others' = 16.4% of accidents",
+  "verificationQuestion": "How are collision types assigned, and is the 'Others' category being used as a default?",
+  "recommendation": "Request the collision-type coding guidance before using this to set field priorities.",
+  "decisionUse": "Scope which collision types to examine first (excl. 'Others')",
+  "featured": false
+ },
+ {
+  "id": "EL-F11",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F11",
+  "derived": false,
+  "category": "Collision & behaviour",
+  "kind": "investigate",
+  "title": "Hit-and-run has the highest reported deaths per 100 accidents among collision types",
+  "geography": "All India",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "49.6 deaths per 100 accidents vs national 36.3",
+   "calculation": "killed/accidents x 100 by category",
+   "series": null
+  },
+  "interpretation": "Hit-and-run records show the highest deaths per accident. Non-fatal hit-and-run cases may be under-recorded, which would inflate the ratio.",
+  "confidence": {
+   "label": "Medium",
+   "checks": [
+    {
+     "id": "V066",
+     "check": "Mutual exclusivity of categories",
+     "result": "Category sums equal total => treated as a single-assignment classification per accident (inferred, not documented). 'Others' 14-16% of accidents",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-type-of-collision.csv",
+    "reportTable": "MoRTH report Table 1.5 (p.11); Annexure 20",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/f081a83c-a857-4a2d-82b3-c28103707df2",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Ratio, not crash lethality; hit-and-run cases with injuries only may be under-recorded",
+  "verificationQuestion": "How complete is recording of non-fatal hit-and-run cases compared with fatal ones?",
+  "recommendation": "Review hit-and-run recording completeness with police data owners.",
+  "decisionUse": "Collision-type severity screening",
+  "featured": false
+ },
+ {
+  "id": "EL-F12",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F12",
+  "derived": false,
+  "category": "Collision & behaviour",
+  "kind": "investigate",
+  "title": "Largest absolute collision-type changes 2023->2024 (excluding 'Others'): increases in hit-from-back and side impact; largest decline in parked-vehicle and run-off-road",
+  "geography": "All India",
+  "state": null,
+  "period": "2023-2024",
+  "observed": {
+   "evidence": "Increases: Side impact (hit from side) +3,307, Rear-end (hit from back) +3,251; declines: With parked vehicle -2,612; 'Others' alone rose +8,555 (+12.0%)",
+   "calculation": "2024-2023 by category",
+   "series": null
+  },
+  "interpretation": "Some categories rose and others fell between 2023 and 2024. A one-year change in one category may be a classification effect.",
+  "confidence": {
+   "label": "Medium",
+   "checks": [
+    {
+     "id": "V066",
+     "check": "Mutual exclusivity of categories",
+     "result": "Category sums equal total => treated as a single-assignment classification per accident (inferred, not documented). 'Others' 14-16% of accidents",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-type-of-collision.csv",
+    "reportTable": "MoRTH report Table 1.5 (p.11); Annexure 20",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/f081a83c-a857-4a2d-82b3-c28103707df2",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "One year-pair; growth in 'Others' (largest % rise) may be a classification effect",
+  "verificationQuestion": "Did the collision-type classification or form change between 2023 and 2024?",
+  "recommendation": "Check the reporting-format notes for 2024 before reading this as a behavioural change.",
+  "decisionUse": "Do not read percentage changes without absolute counts",
+  "featured": false
+ },
+ {
+  "id": "EL-F13",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F13",
+  "derived": false,
+  "category": "Collision & behaviour",
+  "kind": "investigate",
+  "title": "Over-speeding is the recorded violation in ~71% of accidents and ~70% of deaths",
+  "geography": "All India",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "345,024 accidents (70.7%), 124,522 deaths (70.3%) in 2024",
+   "calculation": "category/total",
+   "series": null
+  },
+  "interpretation": "Over-speeding is recorded in about seven of ten accidents. With one violation per accident, this may reflect a default coding convention rather than the cause.",
+  "confidence": {
+   "label": "High (arithmetic) / Low (causal meaning)",
+   "checks": [
+    {
+     "id": "V067",
+     "check": "Mutual exclusivity / causal meaning",
+     "result": "Categories sum to total, so each accident carries ONE recorded violation; over-speeding = ~71% suggests a default/primary-cause coding practice (hypothesis, unverified)",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-type-of-violation.csv",
+    "reportTable": "MoRTH report Table 3.1 (p.42); Annexure 35",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/605c72f2-7cc7-427a-9d11-700676337025",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Single-category-per-accident coding; share was 68.4% in 2023; probably reflects recording convention and enforcement - not proof that speed caused 70% of deaths",
+  "verificationQuestion": "How is the primary violation chosen when several could apply?",
+  "recommendation": "Review the violation coding instructions. Do not describe this as the cause of deaths.",
+  "decisionUse": "Justifies a speed-related review of how violations are coded; not a causal estimate",
+  "featured": false
+ },
+ {
+  "id": "EL-F14",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F14",
+  "derived": false,
+  "category": "Collision & behaviour",
+  "kind": "investigate",
+  "title": "Drunk-driving, mobile-phone and red-light categories are small and falling in recorded counts",
+  "geography": "All India",
+  "state": null,
+  "period": "2023-2024",
+  "observed": {
+   "evidence": "2024 accidents: drunk 8,270 (-9.5%), phone 4,935 (-30.7%), red-light 1,559 (-36.1%)",
+   "calculation": "% change 2023->24",
+   "series": null
+  },
+  "interpretation": "These categories are small and falling in recorded counts. Impairment and phone use are hard to establish after a crash, so detection may explain the fall.",
+  "confidence": {
+   "label": "Low-Medium",
+   "checks": [
+    {
+     "id": "V067",
+     "check": "Mutual exclusivity / causal meaning",
+     "result": "Categories sum to total, so each accident carries ONE recorded violation; over-speeding = ~71% suggests a default/primary-cause coding practice (hypothesis, unverified)",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-type-of-violation.csv",
+    "reportTable": "MoRTH report Table 3.1 (p.42); Annexure 35",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/605c72f2-7cc7-427a-9d11-700676337025",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Declines may reflect reduced detection/recording (hard to establish impairment/phone use post-crash), not reduced behaviour; red-light/phone counts small",
+  "verificationQuestion": "How is drunk driving or phone use established after a crash, and has that changed?",
+  "recommendation": "Treat as a detection-bias flag and not as evidence that the behaviours are rare.",
+  "decisionUse": "Detection-bias flag; do not claim these behaviours are rare",
+  "featured": false
+ },
+ {
+  "id": "EL-DIV-GOA",
+  "origin": "state_year_fact.csv",
+  "findingId": null,
+  "derived": true,
+  "category": "Reporting consistency",
+  "kind": "investigate",
+  "title": "Goa: reported accidents fell 5.9% while reported deaths rose 26.5% (2021 to 2024)",
+  "geography": "Goa",
+  "state": "Goa",
+  "period": "2021-2024",
+  "observed": {
+   "evidence": "Accidents 2,849 (2021) to 2,682 (2024); deaths 226 to 286",
+   "calculation": "Accidents: (2,682/2,849-1)*100 = -5.9%. Deaths: (286/226-1)*100 = 26.5%. Selection rule: accidents down by 5% or more, deaths up by 10% or more, 2021 deaths at least 50.",
+   "series": [
+    {
+     "year": 2020,
+     "accidents": 2375,
+     "deaths": 223
+    },
+    {
+     "year": 2021,
+     "accidents": 2849,
+     "deaths": 226
+    },
+    {
+     "year": 2022,
+     "accidents": 3011,
+     "deaths": 271
+    },
+    {
+     "year": 2023,
+     "accidents": 2846,
+     "deaths": 290
+    },
+    {
+     "year": 2024,
+     "accidents": 2682,
+     "deaths": 286
+    }
+   ]
+  },
+  "interpretation": "Accidents and deaths moved in opposite directions. This can happen for several reasons and the data cannot say which applies.",
+  "confidence": {
+   "label": "High (observed counts); the reason is not known",
+   "checks": [
+    {
+     "id": "V010",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=487,707; reported=487,707; diff=0",
+     "status": "PASS"
+    },
+    {
+     "id": "V017",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=177,175; reported=177,175; diff=0",
+     "status": "PASS"
+    },
+    {
+     "id": "V018",
+     "check": "Supplied rankings match recomputed rankings",
+     "result": "blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Cannot show why the two series diverge. Smaller states have volatile counts. Accident counts are not comparable across states.",
+  "verificationQuestion": "Did recording coverage, classification or practice change in Goa between 2021 and 2024?",
+  "recommendation": "Ask the reporting authority in Goa whether recording procedures changed in this period.",
+  "decisionUse": "Candidate for provenance review",
+  "featured": false
+ },
+ {
+  "id": "EL-F06",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F06",
+  "derived": false,
+  "category": "Reporting consistency",
+  "kind": "investigate",
+  "title": "The reported fatality-to-accident ratio varies ~12-fold across states, which is more likely a reporting-practice signal than a true difference in lethality",
+  "geography": "States/UTs",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "Lowest: ['Kerala', 'Goa', 'Jammu & Kashmir'] (7.9, 10.7, 14.3); highest (Lakshadweep excluded: 0 accidents in 2024): ['Jharkhand', 'Bihar', 'Mizoram'] (79.2, 80.5, 93.2)",
+   "calculation": "deaths/accidents x 100 per state, 2024",
+   "series": null
+  },
+  "interpretation": "The reported deaths-per-100-accidents ratio varies about twelve-fold between states. A spread this wide is more consistent with different recording thresholds than with true differences in lethality, but the data cannot confirm that.",
+  "confidence": {
+   "label": "High (the spread is observed) / Low (explanation is a hypothesis)",
+   "checks": [
+    {
+     "id": "V023",
+     "check": "Spread of 2024 reported fatality-to-accident ratio across states",
+     "result": "min 7.9 (Kerala), max 93.2 (Mizoram); ratio of extremes 11.7x",
+     "status": "WARNING"
+    },
+    {
+     "id": "V018",
+     "check": "Supplied rankings match recomputed rankings",
+     "result": "blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "The data cannot show WHY; plausible explanations (differing thresholds for recording non-fatal accidents, under-reporting of non-fatal crashes, trauma-care differences, road mix) are untested",
+  "verificationQuestion": "What are the criteria each state uses to register a non-fatal accident, and have they changed?",
+  "recommendation": "Request the state recording protocol from the lowest- and highest-ratio states and compare them.",
+  "decisionUse": "Do not use accident counts or this ratio to rank states' safety; investigate state reporting protocols",
+  "featured": false
+ },
+ {
+  "id": "EL-F15",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F15",
+  "derived": false,
+  "category": "Safety devices",
+  "kind": "investigate",
+  "title": "Recorded deaths of road users with no helmet are 54,122 (30.5% of ALL recorded deaths); no seat belt 14,466 (8.2%)",
+  "geography": "All India",
+  "state": null,
+  "period": "2024 (year assumed from filename)",
+  "observed": {
+   "evidence": "Drivers 39,470 + passengers 14,652 (no helmet); drivers 7,489 + passengers 6,977 (no seat belt)",
+   "calculation": "no-device killed / 177,175 all deaths",
+   "series": null
+  },
+  "interpretation": "Recorded deaths without a helmet or seat belt are a large share of recorded deaths. The cross-table reconciliation of these totals is unresolved, so the scale is indicative only.",
+  "confidence": {
+   "label": "Medium: supplied CSV equals MoRTH Table 3.3 (12 of 12 cells, mirror copy); cross-table reconciliation UNRESOLVED; NOT supported for rates",
+   "checks": [
+    {
+     "id": "V070",
+     "check": "Categories 'with device' / 'unknown status' present?",
+     "result": "ABSENT: file has only 'No helmet' / 'No seat belt' columns. No users-of-device count, no unknown count, no denominator of victims by vehicle type",
+     "status": "FAIL"
+    },
+    {
+     "id": "V071",
+     "check": "Year/definition metadata",
+     "result": "No year column in file (2024 per report table title); 'Drivers'/'Passenger' not defined by vehicle type in the text read; denominators absent",
+     "status": "WARNING"
+    },
+    {
+     "id": "V090",
+     "check": "Cross-source reconciliation of national no-helmet / no-seat-belt deaths",
+     "result": "overall=UNRESOLVED; sources: SD1=MATCH; SD2=NOT_APPLICABLE (no comparable national total); SD3=MATCH; SD4=DIFFERS; SD5=NOT_TESTED; SD6=NOT_TESTED",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-safety-device.csv",
+    "reportTable": "MoRTH report Table 3.3 (p.44); state-wise Annexures 37 and 38 (not retrieved)",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/828acbc5-3daf-4561-9e01-3fb850593eb5",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "UNRESOLVED STATUS: not presented as a fully reconciled official figure. Annexure 37/38 not retrieved; other published tables referred to by the project owner not supplied; oral Jan-2025 ministerial figures (~30,000-32,000) differ materially and are unexplained. File has no helmet-wearing victims, no unknown-status count and no victim-by-vehicle-type denominator",
+  "verificationQuestion": "Which published tables should these national totals reconcile to, and why do ministerial figures differ?",
+  "recommendation": "Resolve the discrepancy with the data owner before quoting these figures externally.",
+  "decisionUse": "Establishes scale only, with the unresolved label; cannot support usage-rate or effectiveness claims",
+  "featured": false
+ },
+ {
+  "id": "EL-F21",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F21",
+  "derived": false,
+  "category": "Screening results",
+  "kind": "investigate",
+  "title": "Rule-based screening Tier 1 (top quartile on >=3 of 4 dimensions), 2024",
+  "geography": "36 states/UTs",
+  "state": null,
+  "period": "2024 (change 2022-24)",
+  "observed": {
+   "evidence": "Madhya Pradesh, Tamil Nadu, Karnataka, Telangana, Andhra Pradesh",
+   "calculation": "top-quartile thresholds (config) on deaths, accidents, deaths/100k (1 July denominator), 2022-24 change in deaths",
+   "series": null
+  },
+  "interpretation": "Five states are in the top quartile on at least three of four dimensions. The tiers come from analyst-chosen thresholds, and only one state keeps the same tier under every alternative setting.",
+  "confidence": {
+   "label": "Medium (framework is an analytical choice)",
+   "checks": [
+    {
+     "id": "V026",
+     "check": "Vintage / nature",
+     "result": "Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "Report_Population_Projection_2019.pdf",
+    "reportTable": "Table 11 (1 July; PRIMARY denominator, printed pp.82-94); Table 8 (1 March; sensitivity, printed pp.43-55); Table 21 (cross-check, printed p.259-260)",
+    "provenance": "Source-attributed (self-identified document); extraction partly visually verified",
+    "catalogueUrl": null,
+    "hashConfirmed": null
+   }
+  ],
+  "cannotEstablish": "Screening aid for deciding where to investigate further; not a prediction of future accidents or deaths and not an objective measure of danger. Weights/thresholds are analyst choices (config/priority_config.json). Stability: 1 of 5 Tier-1 units keep the same tier under all alternative settings (Madhya Pradesh).",
+  "verificationQuestion": "Do local sources confirm that these states warrant closer review, independent of the screening rule?",
+  "recommendation": "Use as a candidate list. Create state-level investigations that start with data verification.",
+  "decisionUse": "Candidate list for deeper investigation",
+  "featured": false
+ },
+ {
+  "id": "EL-F22",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F22",
+  "derived": false,
+  "category": "Screening results",
+  "kind": "investigate",
+  "title": "Weighted screening-score top-10 (weights FB 0.35, AB 0.15, RC 0.2, PA 0.3)",
+  "geography": "36 states/UTs",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "Madhya Pradesh (1), Tamil Nadu (2), Chhattisgarh (3), Karnataka (4), Telangana (5), Rajasthan (6), Uttar Pradesh (7), Maharashtra (8), Odisha (9), Andhra Pradesh (10)",
+   "calculation": "percentile-rank weighted mean; 10,000 random Dirichlet weight draws; UNSTABLE (top-10 frequency 20-80%): ['Andhra Pradesh', 'Maharashtra', 'Odisha', 'West Bengal', 'Puducherry']",
+   "series": null
+  },
+  "interpretation": "A weighted score orders states for review. The order shifts with the weights and some states are unstable.",
+  "confidence": {
+   "label": "Medium",
+   "checks": [
+    {
+     "id": "V026",
+     "check": "Vintage / nature",
+     "result": "Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "Report_Population_Projection_2019.pdf",
+    "reportTable": "Table 11 (1 July; PRIMARY denominator, printed pp.82-94); Table 8 (1 March; sensitivity, printed pp.43-55); Table 21 (cross-check, printed p.259-260)",
+    "provenance": "Source-attributed (self-identified document); extraction partly visually verified",
+    "catalogueUrl": null,
+    "hashConfirmed": null
+   }
+  ],
+  "cannotEstablish": "Screening aid for deciding where to investigate further; not a prediction of future accidents or deaths and not an objective measure of danger. Weights/thresholds are analyst choices (config/priority_config.json). Spearman(base vs alternative weight sets): equal 0.98, burden_heavy 0.97, rate_heavy 0.95, no_accident_count 0.98, change_heavy 0.93",
+  "verificationQuestion": "Does the order hold if the weights change, and are the unstable states worth reviewing anyway?",
+  "recommendation": "Use the order only to decide where to look first. It is not a risk ranking.",
+  "decisionUse": "Ordering for review, with instability flags",
+  "featured": false
+ },
+ {
+  "id": "EL-T1-ANDHRA-PRADESH",
+  "origin": "priority_framework_2024.csv",
+  "findingId": null,
+  "derived": true,
+  "category": "Screening results",
+  "kind": "investigate",
+  "title": "Andhra Pradesh is a rule-based Tier 1 screening unit for 2024",
+  "geography": "Andhra Pradesh",
+  "state": "Andhra Pradesh",
+  "period": "2024 (change 2022 to 2024)",
+  "observed": {
+   "evidence": "Reported deaths 8,346; reported accidents 19,557; 15.6 deaths per 100,000 projected residents; change in deaths 2022 to 2024 +0.6%; top quartile on 3 of 4 dimensions; screening rank 10 of 36",
+   "calculation": "Rule-based tiering from config/priority_config.json in the source project (top quartile on 3 or more of 4 dimensions)",
+   "series": [
+    {
+     "year": 2020,
+     "accidents": 19509,
+     "deaths": 7039
+    },
+    {
+     "year": 2021,
+     "accidents": 21556,
+     "deaths": 8186
+    },
+    {
+     "year": 2022,
+     "accidents": 21249,
+     "deaths": 8293
+    },
+    {
+     "year": 2023,
+     "accidents": 19949,
+     "deaths": 8137
+    },
+    {
+     "year": 2024,
+     "accidents": 19557,
+     "deaths": 8346
+    }
+   ]
+  },
+  "interpretation": "This state meets the screening rule for closer review. Its tier changes tier under alternative settings (2 different tiers across settings). The screening rule is an analyst choice, not a measurement of danger.",
+  "confidence": {
+   "label": "Data confidence flag: High; rank stability: UNSTABLE",
+   "checks": [
+    {
+     "id": "V026",
+     "check": "Vintage / nature",
+     "result": "Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base",
+     "status": "WARNING"
+    },
+    {
+     "id": "V018",
+     "check": "Supplied rankings match recomputed rankings",
+     "result": "blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "Report_Population_Projection_2019.pdf",
+    "reportTable": "Table 11 (1 July; PRIMARY denominator, printed pp.82-94); Table 8 (1 March; sensitivity, printed pp.43-55); Table 21 (cross-check, printed p.259-260)",
+    "provenance": "Source-attributed (self-identified document); extraction partly visually verified",
+    "catalogueUrl": null,
+    "hashConfirmed": null
+   }
+  ],
+  "cannotEstablish": "This is a screening aid for deciding where to look. It does not predict future deaths, does not measure how dangerous roads are, and cannot identify locations or causes. Weights and thresholds are analyst choices.",
+  "verificationQuestion": "Do state and district records for Andhra Pradesh confirm the pattern, and where within the state are the recorded deaths concentrated?",
+  "recommendation": "Request district-wise deaths for Andhra Pradesh from the state road-safety authority and review them before choosing sites.",
+  "decisionUse": "Candidate list for deeper investigation",
+  "featured": false
+ },
+ {
+  "id": "EL-T1-KARNATAKA",
+  "origin": "priority_framework_2024.csv",
+  "findingId": null,
+  "derived": true,
+  "category": "Screening results",
+  "kind": "investigate",
+  "title": "Karnataka is a rule-based Tier 1 screening unit for 2024",
+  "geography": "Karnataka",
+  "state": "Karnataka",
+  "period": "2024 (change 2022 to 2024)",
+  "observed": {
+   "evidence": "Reported deaths 12,390; reported accidents 43,062; 18.2 deaths per 100,000 projected residents; change in deaths 2022 to 2024 +5.9%; top quartile on 3 of 4 dimensions; screening rank 4 of 36",
+   "calculation": "Rule-based tiering from config/priority_config.json in the source project (top quartile on 3 or more of 4 dimensions)",
+   "series": [
+    {
+     "year": 2020,
+     "accidents": 34178,
+     "deaths": 9760
+    },
+    {
+     "year": 2021,
+     "accidents": 34647,
+     "deaths": 10038
+    },
+    {
+     "year": 2022,
+     "accidents": 39762,
+     "deaths": 11702
+    },
+    {
+     "year": 2023,
+     "accidents": 43440,
+     "deaths": 12321
+    },
+    {
+     "year": 2024,
+     "accidents": 43062,
+     "deaths": 12390
+    }
+   ]
+  },
+  "interpretation": "This state meets the screening rule for closer review. Its tier changes tier under alternative settings (2 different tiers across settings). The screening rule is an analyst choice, not a measurement of danger.",
+  "confidence": {
+   "label": "Data confidence flag: High; rank stability: Stable top-10",
+   "checks": [
+    {
+     "id": "V026",
+     "check": "Vintage / nature",
+     "result": "Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base",
+     "status": "WARNING"
+    },
+    {
+     "id": "V018",
+     "check": "Supplied rankings match recomputed rankings",
+     "result": "blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "Report_Population_Projection_2019.pdf",
+    "reportTable": "Table 11 (1 July; PRIMARY denominator, printed pp.82-94); Table 8 (1 March; sensitivity, printed pp.43-55); Table 21 (cross-check, printed p.259-260)",
+    "provenance": "Source-attributed (self-identified document); extraction partly visually verified",
+    "catalogueUrl": null,
+    "hashConfirmed": null
+   }
+  ],
+  "cannotEstablish": "This is a screening aid for deciding where to look. It does not predict future deaths, does not measure how dangerous roads are, and cannot identify locations or causes. Weights and thresholds are analyst choices.",
+  "verificationQuestion": "Do state and district records for Karnataka confirm the pattern, and where within the state are the recorded deaths concentrated?",
+  "recommendation": "Request district-wise deaths for Karnataka from the state road-safety authority and review them before choosing sites.",
+  "decisionUse": "Candidate list for deeper investigation",
+  "featured": false
+ },
+ {
+  "id": "EL-T1-MADHYA-PRADESH",
+  "origin": "priority_framework_2024.csv",
+  "findingId": null,
+  "derived": true,
+  "category": "Screening results",
+  "kind": "investigate",
+  "title": "Madhya Pradesh is a rule-based Tier 1 screening unit for 2024",
+  "geography": "Madhya Pradesh",
+  "state": "Madhya Pradesh",
+  "period": "2024 (change 2022 to 2024)",
+  "observed": {
+   "evidence": "Reported deaths 14,791; reported accidents 56,669; 16.8 deaths per 100,000 projected residents; change in deaths 2022 to 2024 +10.2%; top quartile on 4 of 4 dimensions; screening rank 1 of 36",
+   "calculation": "Rule-based tiering from config/priority_config.json in the source project (top quartile on 3 or more of 4 dimensions)",
+   "series": [
+    {
+     "year": 2020,
+     "accidents": 45266,
+     "deaths": 11141
+    },
+    {
+     "year": 2021,
+     "accidents": 48877,
+     "deaths": 12057
+    },
+    {
+     "year": 2022,
+     "accidents": 54432,
+     "deaths": 13427
+    },
+    {
+     "year": 2023,
+     "accidents": 55327,
+     "deaths": 13798
+    },
+    {
+     "year": 2024,
+     "accidents": 56669,
+     "deaths": 14791
+    }
+   ]
+  },
+  "interpretation": "This state meets the screening rule for closer review. Its tier keeps the same tier under every alternative setting. The screening rule is an analyst choice, not a measurement of danger.",
+  "confidence": {
+   "label": "Data confidence flag: High; rank stability: Stable top-10",
+   "checks": [
+    {
+     "id": "V026",
+     "check": "Vintage / nature",
+     "result": "Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base",
+     "status": "WARNING"
+    },
+    {
+     "id": "V018",
+     "check": "Supplied rankings match recomputed rankings",
+     "result": "blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "Report_Population_Projection_2019.pdf",
+    "reportTable": "Table 11 (1 July; PRIMARY denominator, printed pp.82-94); Table 8 (1 March; sensitivity, printed pp.43-55); Table 21 (cross-check, printed p.259-260)",
+    "provenance": "Source-attributed (self-identified document); extraction partly visually verified",
+    "catalogueUrl": null,
+    "hashConfirmed": null
+   }
+  ],
+  "cannotEstablish": "This is a screening aid for deciding where to look. It does not predict future deaths, does not measure how dangerous roads are, and cannot identify locations or causes. Weights and thresholds are analyst choices.",
+  "verificationQuestion": "Do state and district records for Madhya Pradesh confirm the pattern, and where within the state are the recorded deaths concentrated?",
+  "recommendation": "Request district-wise deaths for Madhya Pradesh from the state road-safety authority and review them before choosing sites.",
+  "decisionUse": "Candidate list for deeper investigation",
+  "featured": false
+ },
+ {
+  "id": "EL-T1-TAMIL-NADU",
+  "origin": "priority_framework_2024.csv",
+  "findingId": null,
+  "derived": true,
+  "category": "Screening results",
+  "kind": "investigate",
+  "title": "Tamil Nadu is a rule-based Tier 1 screening unit for 2024",
+  "geography": "Tamil Nadu",
+  "state": "Tamil Nadu",
+  "period": "2024 (change 2022 to 2024)",
+  "observed": {
+   "evidence": "Reported deaths 18,449; reported accidents 67,526; 23.9 deaths per 100,000 projected residents; change in deaths 2022 to 2024 +3.2%; top quartile on 3 of 4 dimensions; screening rank 2 of 36",
+   "calculation": "Rule-based tiering from config/priority_config.json in the source project (top quartile on 3 or more of 4 dimensions)",
+   "series": [
+    {
+     "year": 2020,
+     "accidents": 49844,
+     "deaths": 14527
+    },
+    {
+     "year": 2021,
+     "accidents": 55682,
+     "deaths": 15384
+    },
+    {
+     "year": 2022,
+     "accidents": 64105,
+     "deaths": 17884
+    },
+    {
+     "year": 2023,
+     "accidents": 67213,
+     "deaths": 18347
+    },
+    {
+     "year": 2024,
+     "accidents": 67526,
+     "deaths": 18449
+    }
+   ]
+  },
+  "interpretation": "This state meets the screening rule for closer review. Its tier changes tier under alternative settings (2 different tiers across settings). The screening rule is an analyst choice, not a measurement of danger.",
+  "confidence": {
+   "label": "Data confidence flag: High; rank stability: Stable top-10",
+   "checks": [
+    {
+     "id": "V026",
+     "check": "Vintage / nature",
+     "result": "Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base",
+     "status": "WARNING"
+    },
+    {
+     "id": "V018",
+     "check": "Supplied rankings match recomputed rankings",
+     "result": "blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "Report_Population_Projection_2019.pdf",
+    "reportTable": "Table 11 (1 July; PRIMARY denominator, printed pp.82-94); Table 8 (1 March; sensitivity, printed pp.43-55); Table 21 (cross-check, printed p.259-260)",
+    "provenance": "Source-attributed (self-identified document); extraction partly visually verified",
+    "catalogueUrl": null,
+    "hashConfirmed": null
+   }
+  ],
+  "cannotEstablish": "This is a screening aid for deciding where to look. It does not predict future deaths, does not measure how dangerous roads are, and cannot identify locations or causes. Weights and thresholds are analyst choices.",
+  "verificationQuestion": "Do state and district records for Tamil Nadu confirm the pattern, and where within the state are the recorded deaths concentrated?",
+  "recommendation": "Request district-wise deaths for Tamil Nadu from the state road-safety authority and review them before choosing sites.",
+  "decisionUse": "Candidate list for deeper investigation",
+  "featured": false
+ },
+ {
+  "id": "EL-T1-TELANGANA",
+  "origin": "priority_framework_2024.csv",
+  "findingId": null,
+  "derived": true,
+  "category": "Screening results",
+  "kind": "investigate",
+  "title": "Telangana is a rule-based Tier 1 screening unit for 2024",
+  "geography": "Telangana",
+  "state": "Telangana",
+  "period": "2024 (change 2022 to 2024)",
+  "observed": {
+   "evidence": "Reported deaths 7,949; reported accidents 25,986; 20.7 deaths per 100,000 projected residents; change in deaths 2022 to 2024 +5.2%; top quartile on 3 of 4 dimensions; screening rank 5 of 36",
+   "calculation": "Rule-based tiering from config/priority_config.json in the source project (top quartile on 3 or more of 4 dimensions)",
+   "series": [
+    {
+     "year": 2020,
+     "accidents": 19172,
+     "deaths": 6882
+    },
+    {
+     "year": 2021,
+     "accidents": 21315,
+     "deaths": 7557
+    },
+    {
+     "year": 2022,
+     "accidents": 21619,
+     "deaths": 7559
+    },
+    {
+     "year": 2023,
+     "accidents": 22903,
+     "deaths": 7660
+    },
+    {
+     "year": 2024,
+     "accidents": 25986,
+     "deaths": 7949
+    }
+   ]
+  },
+  "interpretation": "This state meets the screening rule for closer review. Its tier changes tier under alternative settings (2 different tiers across settings). The screening rule is an analyst choice, not a measurement of danger.",
+  "confidence": {
+   "label": "Data confidence flag: High; rank stability: Stable top-10",
+   "checks": [
+    {
+     "id": "V026",
+     "check": "Vintage / nature",
+     "result": "Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base",
+     "status": "WARNING"
+    },
+    {
+     "id": "V018",
+     "check": "Supplied rankings match recomputed rankings",
+     "result": "blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "Report_Population_Projection_2019.pdf",
+    "reportTable": "Table 11 (1 July; PRIMARY denominator, printed pp.82-94); Table 8 (1 March; sensitivity, printed pp.43-55); Table 21 (cross-check, printed p.259-260)",
+    "provenance": "Source-attributed (self-identified document); extraction partly visually verified",
+    "catalogueUrl": null,
+    "hashConfirmed": null
+   }
+  ],
+  "cannotEstablish": "This is a screening aid for deciding where to look. It does not predict future deaths, does not measure how dangerous roads are, and cannot identify locations or causes. Weights and thresholds are analyst choices.",
+  "verificationQuestion": "Do state and district records for Telangana confirm the pattern, and where within the state are the recorded deaths concentrated?",
+  "recommendation": "Request district-wise deaths for Telangana from the state road-safety authority and review them before choosing sites.",
+  "decisionUse": "Candidate list for deeper investigation",
+  "featured": false
+ },
+ {
+  "id": "EL-F05",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F05",
+  "derived": false,
+  "category": "State patterns",
+  "kind": "investigate",
+  "title": "Rankings change materially between raw counts and population-adjusted rates",
+  "geography": "States/UTs (n=36)",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "Top-5 by deaths: Uttar Pradesh (24,118), Tamil Nadu (18,449), Maharashtra (15,715), Madhya Pradesh (14,791), Karnataka (12,390) | Top-5 by deaths/100k: Tamil Nadu (23.9), Chhattisgarh (22.7), Telangana (20.7), Ladakh (20.2), Karnataka (18.2) | Top-5 by accidents/100k: Goa (169.2), Kerala (135.8), Tamil Nadu (87.5), Ladakh (87.4), Puducherry (84.4)",
+   "calculation": "Spearman(deaths, deaths/100k)=0.57; Spearman(accidents, accidents/100k)=0.54; Spearman(deaths/100k, accidents/100k)=0.79",
+   "series": null
+  },
+  "interpretation": "A state can look very different in raw counts and in per-capita terms. Using only one view may point a programme at the wrong place.",
+  "confidence": {
+   "label": "Medium-High (arithmetic is exact; denominators are projections)",
+   "checks": [
+    {
+     "id": "V018",
+     "check": "Supplied rankings match recomputed rankings",
+     "result": "blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",
+     "status": "WARNING"
+    },
+    {
+     "id": "V026",
+     "check": "Vintage / nature",
+     "result": "Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "Report_Population_Projection_2019.pdf",
+    "reportTable": "Table 11 (1 July; PRIMARY denominator, printed pp.82-94); Table 8 (1 March; sensitivity, printed pp.43-55); Table 21 (cross-check, printed p.259-260)",
+    "provenance": "Source-attributed (self-identified document); extraction partly visually verified",
+    "catalogueUrl": null,
+    "hashConfirmed": null
+   }
+  ],
+  "cannotEstablish": "Per-capita is a population-burden proxy, NOT traffic-exposure risk (no vehicle-km data); small UTs have volatile rates",
+  "verificationQuestion": "For states in one list but not the other, what explains the difference: population, road network, or recording?",
+  "recommendation": "Always review raw and per-capita views together before choosing where to investigate.",
+  "decisionUse": "Always show raw and per-capita side by side",
+  "featured": false
+ },
+ {
+  "id": "EL-F07",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F07",
+  "derived": false,
+  "category": "State patterns",
+  "kind": "investigate",
+  "title": "Largest absolute increases in recorded deaths 2020->2024",
+  "geography": "States/UTs",
+  "state": null,
+  "period": "2020-2024",
+  "observed": {
+   "evidence": "Uttar Pradesh (+4,969, +26%), Maharashtra (+4,146, +36%), Tamil Nadu (+3,922, +27%), Madhya Pradesh (+3,650, +33%), Bihar (+2,648, +40%)",
+   "calculation": "deaths 2024 - deaths 2020 (J&K compared on a J&K+Ladakh basis)",
+   "series": null
+  },
+  "interpretation": "These states add the most deaths in absolute terms, so they shape the national trend. Small-state percentages are noisy and 2020 is a pandemic-depressed base.",
+  "confidence": {
+   "label": "Medium",
+   "checks": [
+    {
+     "id": "V025",
+     "check": "Boundary mapping to accident data",
+     "result": "J&K 2020 includes Ladakh; DNH+DD merged; Delhi=NCT of Delhi; Ladakh 2020 unavailable",
+     "status": "WARNING"
+    },
+    {
+     "id": "V017",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=177,175; reported=177,175; diff=0",
+     "status": "PASS"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "2020 is a pandemic-depressed base; large % changes in small states are noisy; reporting improvements cannot be excluded",
+  "verificationQuestion": "Is the increase in these states consistent with changes in vehicle registrations, road length or reporting coverage?",
+  "recommendation": "Decide whether a state-level case is warranted after reviewing the caveat on the 2020 base.",
+  "decisionUse": "Which states drive national growth in absolute terms",
+  "featured": false
+ },
+ {
+  "id": "EL-F08",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F08",
+  "derived": false,
+  "category": "State patterns",
+  "kind": "investigate",
+  "title": "Fastest growth in deaths 2022->2024 among states with at least 500 deaths in 2022",
+  "geography": "States/UTs (n filtered)",
+  "state": null,
+  "period": "2022-2024",
+  "observed": {
+   "evidence": "Chhattisgarh (+19.0%), Odisha (+12.3%), Assam (+11.9%), West Bengal (+11.2%), Madhya Pradesh (+10.2%)",
+   "calculation": "(deaths24/deaths22-1)*100, filter deaths22>=500 to avoid small-count noise",
+   "series": null
+  },
+  "interpretation": "These states show the fastest recent growth among states with a meaningful base. A two-year change is a prompt to look, not a trend.",
+  "confidence": {
+   "label": "Medium",
+   "checks": [
+    {
+     "id": "V039",
+     "check": "Reporting-format change",
+     "result": "MoRTH report Section 10 (mirror copy) states West Bengal and Durgapur-Asansol 2024 data were recast from aggregated e-DAR data because prescribed formats were not furnished",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Two-year change; no significance test is valid on a single pair of annual counts",
+  "verificationQuestion": "Is the 2022 to 2024 increase present across districts, or concentrated in a few?",
+  "recommendation": "Request district-level counts from the state transport research wing for 2022 to 2024.",
+  "decisionUse": "Candidates for further investigation, not conclusions",
+  "featured": false
+ },
+ {
+  "id": "EL-F19",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F19",
+  "derived": false,
+  "category": "Cities",
+  "kind": "context",
+  "title": "The 50 listed cities contribute 16.8% of national accidents but only 9.7% of national deaths (2024)",
+  "geography": "50 cities vs All India",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "82,127 accidents, 17,186 killed",
+   "calculation": "city totals / All-India totals",
+   "series": null
+  },
+  "interpretation": "The 50 listed cities hold a larger share of accidents than of deaths. Cities are also inside state totals, so the comparison mixes jurisdictions.",
+  "confidence": {
+   "label": "Medium",
+   "checks": [
+    {
+     "id": "V038",
+     "check": "Coverage",
+     "result": "50 'million-plus' cities (catalogue description; MoRTH report Section 6). National share = 16.8% of accidents, 9.7% of deaths (2024); city boundary definition and census vintage not seen",
+     "status": "WARNING"
+    },
+    {
+     "id": "V040",
+     "check": "Overlap with state totals",
+     "result": "Delhi city = Delhi state in both accidents (5,657) and killed (1,551) in 2024; Chandigarh city = Chandigarh UT (169 / 75)",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-cities-accidents-fatalities.csv",
+    "reportTable": "MoRTH report Section 6 / Table 6.2 (p.79) (table not read)",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/ac75369a-d065-463a-941e-702c6943e796",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Cities are nested inside states; the listed cities hold a smaller share of deaths than of accidents; the comparison mixes jurisdictions and reporting practices",
+  "verificationQuestion": "Does urban recording of non-fatal accidents differ from rural recording?",
+  "recommendation": "Context only. Do not use the city list to represent urban India.",
+  "decisionUse": "Do not use city list to represent urban India",
+  "featured": false
+ },
+ {
+  "id": "EL-F01",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F01",
+  "derived": false,
+  "category": "National context",
+  "kind": "context",
+  "title": "Reported road deaths rose every year 2020-2024; 2024 is the highest in the series",
+  "geography": "All India (sum of supplied state totals; reconciles)",
+  "state": null,
+  "period": "2020-2024",
+  "observed": {
+   "evidence": "138,383 (2020) -> 177,175 (2024)",
+   "calculation": "(2024/2020-1)*100 = 28.0%; YoY: 2021 +11.3%, 2022 +9.4%, 2023 +2.6%, 2024 +2.5%",
+   "series": null
+  },
+  "interpretation": "Reported deaths rise in every year of the series. This is national context for any state-level work, not a finding to act on by itself.",
+  "confidence": {
+   "label": "High (totals reconcile with states, collision and violation files)",
+   "checks": [
+    {
+     "id": "V013",
+     "check": "State sum vs All India total 2020",
+     "result": "sum=138,383; reported=138,383; diff=0",
+     "status": "PASS"
+    },
+    {
+     "id": "V017",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=177,175; reported=177,175; diff=0",
+     "status": "PASS"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "2020 is pandemic-affected so 2020->2024 growth overstates underlying trend; cause of increase not identifiable from these data",
+  "verificationQuestion": "Which states account for the growth, and is any of it explained by changes in reporting coverage?",
+  "recommendation": "Use as framing only. Open state-level leads before creating a case.",
+  "decisionUse": "Context for national framing; not for causal attribution",
+  "featured": false
+ },
+ {
+  "id": "EL-F02",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F02",
+  "derived": false,
+  "category": "National context",
+  "kind": "context",
+  "title": "Reported accidents rose 31.0% over 2020-2024 (deaths 28.0%); in 2023->24 deaths grew faster (2.5% vs 1.5%)",
+  "geography": "All India",
+  "state": null,
+  "period": "2020-2024",
+  "observed": {
+   "evidence": "372,181 -> 487,707",
+   "calculation": "(2024/2020-1)*100 = 31.0%; 2023->24 1.5%",
+   "series": null
+  },
+  "interpretation": "Reported accidents and deaths grow at different rates. Accident counts depend on state registration practice, so the gap may say more about recording than about safety.",
+  "confidence": {
+   "label": "High (totals); Medium (interpretation)",
+   "checks": [
+    {
+     "id": "V010",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=487,707; reported=487,707; diff=0",
+     "status": "PASS"
+    },
+    {
+     "id": "V017",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=177,175; reported=177,175; diff=0",
+     "status": "PASS"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Accident definition/registration practice not documented; counts differ by state reporting practice (see F09)",
+  "verificationQuestion": "Is the difference between accident growth and death growth consistent across states, or driven by a few?",
+  "recommendation": "Context only. See the reporting-consistency leads for states that deserve a case.",
+  "decisionUse": "As above",
+  "featured": false
+ },
+ {
+  "id": "EL-F03",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F03",
+  "derived": false,
+  "category": "National context",
+  "kind": "context",
+  "title": "National deaths per 100,000 projected residents",
+  "geography": "All India",
+  "state": null,
+  "period": "2020-2024",
+  "observed": {
+   "evidence": "10.2 (2020) -> 12.6 (2024)",
+   "calculation": "deaths / India projected population (Table 11, 1 July) x 100,000",
+   "series": null
+  },
+  "interpretation": "A per-capita death rate is a population-level indicator that allows comparison across years. It is not a measure of risk per kilometre travelled.",
+  "confidence": {
+   "label": "Medium",
+   "checks": [
+    {
+     "id": "V026",
+     "check": "Vintage / nature",
+     "result": "Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base",
+     "status": "WARNING"
+    },
+    {
+     "id": "V088",
+     "check": "MoRTH national death risk 2024 (12.6 per lakh; MoRTH population 1,400,754 thousand) vs ours",
+     "result": "ours: 1 July (primary): 12.63 (July), 1 March (sensitivity): 12.67 (March) per 100k; MoRTH's denominator equals neither Table 8 nor Table 11 value for India 2024 and its derivation was not seen",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "Report_Population_Projection_2019.pdf",
+    "reportTable": "Table 11 (1 July; PRIMARY denominator, printed pp.82-94); Table 8 (1 March; sensitivity, printed pp.43-55); Table 21 (cross-check, printed p.259-260)",
+    "provenance": "Source-attributed (self-identified document); extraction partly visually verified",
+    "catalogueUrl": null,
+    "hashConfirmed": null
+   }
+  ],
+  "cannotEstablish": "Denominator is a 2019-vintage projection (1 July), not a census count; MoRTH publishes 12.6 per lakh for 2024 using its own population series; population-level proxy, not exposure-adjusted risk",
+  "verificationQuestion": "Does the denominator used here match the one used in the programme's own reporting?",
+  "recommendation": "Cite with the denominator caveat whenever the rate is quoted.",
+  "decisionUse": "Headline indicator with caveat",
+  "featured": false
+ },
+ {
+  "id": "EL-F20",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F20",
+  "derived": false,
+  "category": "National context",
+  "kind": "context",
+  "title": "National totals reconcile exactly across four files (states, collision, violation) for 2023 and 2024",
+  "geography": "All India",
+  "state": null,
+  "period": "2023-2024",
+  "observed": {
+   "evidence": "2024: 487,707 accidents, 177,175 killed; injured 471,441 in both category files",
+   "calculation": "exact equality tests (validation_log)",
+   "series": null
+  },
+  "interpretation": "National totals agree across the state, collision and violation files. This supports internal consistency of the baseline but is not independent verification against the primary source.",
+  "confidence": {
+   "label": "High (internal consistency; not independent verification)",
+   "checks": [
+    {
+     "id": "V010",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=487,707; reported=487,707; diff=0",
+     "status": "PASS"
+    },
+    {
+     "id": "V017",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=177,175; reported=177,175; diff=0",
+     "status": "PASS"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-type-of-collision.csv",
+    "reportTable": "MoRTH report Table 1.5 (p.11); Annexure 20",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/f081a83c-a857-4a2d-82b3-c28103707df2",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-type-of-violation.csv",
+    "reportTable": "MoRTH report Table 3.1 (p.42); Annexure 35",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/605c72f2-7cc7-427a-9d11-700676337025",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Consistency among supplied files does not verify against the primary source",
+  "verificationQuestion": "Can the supplied totals be confirmed against the primary government publication?",
+  "recommendation": "Context. Confirm against the primary publication before external publication.",
+  "decisionUse": "Allows a single coherent national baseline",
+  "featured": false
+ },
+ {
+  "id": "EL-F16",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F16",
+  "derived": false,
+  "category": "Safety devices",
+  "kind": "context",
+  "title": "Among recorded no-helmet deaths, 72.9% were drivers and 27.1% passengers; among no-seat-belt deaths 51.8% drivers / 48.2% passengers",
+  "geography": "All India",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "Helmet: 72.9% drivers; seat-belt: 51.8% drivers",
+   "calculation": "driver count / total",
+   "series": null
+  },
+  "interpretation": "Driver and passenger shares among recorded no-device deaths. Description only.",
+  "confidence": {
+   "label": "Medium (same unresolved status as F15)",
+   "checks": [
+    {
+     "id": "V070",
+     "check": "Categories 'with device' / 'unknown status' present?",
+     "result": "ABSENT: file has only 'No helmet' / 'No seat belt' columns. No users-of-device count, no unknown count, no denominator of victims by vehicle type",
+     "status": "FAIL"
+    },
+    {
+     "id": "V090",
+     "check": "Cross-source reconciliation of national no-helmet / no-seat-belt deaths",
+     "result": "overall=UNRESOLVED; sources: SD1=MATCH; SD2=NOT_APPLICABLE (no comparable national total); SD3=MATCH; SD4=DIFFERS; SD5=NOT_TESTED; SD6=NOT_TESTED",
+     "status": "WARNING"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-safety-device.csv",
+    "reportTable": "MoRTH report Table 3.3 (p.44); state-wise Annexures 37 and 38 (not retrieved)",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/828acbc5-3daf-4561-9e01-3fb850593eb5",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Composition among the no-device group only; cannot infer that passengers are less protected",
+  "verificationQuestion": "Are driver and passenger roles defined consistently across tables?",
+  "recommendation": "Descriptive only. Resolve F15 first.",
+  "decisionUse": "Descriptive only",
+  "featured": false
+ },
+ {
+  "id": "EL-F04",
+  "origin": "findings_catalogue.csv",
+  "findingId": "F04",
+  "derived": false,
+  "category": "State patterns",
+  "kind": "context",
+  "title": "Five states account for 48% of recorded national deaths in 2024",
+  "geography": "States/UTs",
+  "state": null,
+  "period": "2024",
+  "observed": {
+   "evidence": "Uttar Pradesh (24,118), Tamil Nadu (18,449), Maharashtra (15,715), Madhya Pradesh (14,791), Karnataka (12,390)",
+   "calculation": "sum(top-5 deaths)/All-India deaths = 48.2%",
+   "series": null
+  },
+  "interpretation": "Absolute deaths concentrate in a few large states. This tells a programme where numbers are largest, not where an individual is at greatest risk.",
+  "confidence": {
+   "label": "High",
+   "checks": [
+    {
+     "id": "V017",
+     "check": "State sum vs All India total 2024",
+     "result": "sum=177,175; reported=177,175; diff=0",
+     "status": "PASS"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "file": "road-accidents-2024-states-road-accidents.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.1 (p.67); Annexure 2",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/115647dd-4e46-4a22-8638-bd230edbcca4",
+    "hashConfirmed": true
+   },
+   {
+    "file": "road-accidents-2024-states-fatalities.csv",
+    "reportTable": "MoRTH report Section 5 / Table 5.6 (pp.71-72); Annexure 3",
+    "provenance": "Catalogue-attributed; file integrity hash-confirmed; selected figures cross-checked against report mirror; NOT independently verified at primary source",
+    "catalogueUrl": "https://data.opencity.in/dataset/road-accidents-in-india-2024/resource/b834e6cb-52f9-4ae5-8b00-ff1416141df0",
+    "hashConfirmed": true
+   }
+  ],
+  "cannotEstablish": "Counts scale with population and road network; not a measure of individual risk",
+  "verificationQuestion": "Is the programme's field capacity aligned with where recorded deaths are concentrated?",
+  "recommendation": "Context for resource planning. Pair with per-capita leads.",
+  "decisionUse": "Identify where absolute burden is concentrated",
+  "featured": false
+ }
+]

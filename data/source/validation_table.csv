@@ -1,0 +1,91 @@
+Check ID,Dataset,Check,Result,Severity,Action Required,Status
+V001,states-accidents+fatalities,State/UT label sets identical across files,36 vs 36; diff=[],Low,None,PASS
+V002,states-accidents,Duplicate state-year,0,Low,None,PASS
+V003,states-fatalities,Duplicate state-year,0,Low,None,PASS
+V004,states-accidents,Missing values ('NA' strings),1: Ladakh 2020,Medium,Treat as missing (not zero). Ladakh 2020 is included in J&K per footnote,WARNING
+V005,states-accidents,Genuine zeros,Lakshadweep 2024,Low,Zeros are explicit '0' in source (Lakshadweep) -> kept as true zeros,PASS
+V006,states-accidents,State sum vs All India total 2020,"sum=372,181; reported=372,181; diff=0",Low,None,PASS
+V007,states-accidents,State sum vs All India total 2021,"sum=412,432; reported=412,432; diff=0",Low,None,PASS
+V008,states-accidents,State sum vs All India total 2022,"sum=461,312; reported=461,312; diff=0",Low,None,PASS
+V009,states-accidents,State sum vs All India total 2023,"sum=480,583; reported=480,583; diff=0",Low,None,PASS
+V010,states-accidents,State sum vs All India total 2024,"sum=487,707; reported=487,707; diff=0",Low,None,PASS
+V011,states-fatalities,Missing values ('NA' strings),1: Ladakh 2020,Medium,Treat as missing (not zero). Ladakh 2020 is included in J&K per footnote,WARNING
+V012,states-fatalities,Genuine zeros,"Lakshadweep 2020, Lakshadweep 2023, Lakshadweep 2024",Low,Zeros are explicit '0' in source (Lakshadweep) -> kept as true zeros,PASS
+V013,states-fatalities,State sum vs All India total 2020,"sum=138,383; reported=138,383; diff=0",Low,None,PASS
+V014,states-fatalities,State sum vs All India total 2021,"sum=153,972; reported=153,972; diff=0",Low,None,PASS
+V015,states-fatalities,State sum vs All India total 2022,"sum=168,491; reported=168,491; diff=0",Low,None,PASS
+V016,states-fatalities,State sum vs All India total 2023,"sum=172,890; reported=172,890; diff=0",Low,None,PASS
+V017,states-fatalities,State sum vs All India total 2024,"sum=177,175; reported=177,175; diff=0",Low,None,PASS
+V018,states-accidents,Supplied rankings match recomputed rankings,"blank: ['Ladakh 2021 (calc rank 30)', 'Kerala 2024 (calc rank 3)', 'Tamil Nadu 2024 (calc rank 1)']; mismatched: 0 e.g. []",Medium,Never use supplied ranks; recompute from counts,WARNING
+V019,states-fatalities,Supplied rankings match recomputed rankings,blank: ['Ladakh 2021 (calc rank 31)']; mismatched: 0 e.g. [],Medium,Never use supplied ranks; recompute from counts,WARNING
+V020,states-accidents,Supplied 2023->24 % change vs recomputed (tol 0.6pp),0 mismatches: [],Low,Recompute; ignore supplied %,PASS
+V021,states-fatalities,Supplied 2023->24 % change vs recomputed (tol 0.6pp),0 mismatches: [],Low,Recompute; ignore supplied %,PASS
+V022,states-both,Fatalities exceed accidents (implausible if 1 death/accident min),0 rows,Medium,None,PASS
+V023,states-both,Spread of 2024 reported fatality-to-accident ratio across states,"min 7.9 (Kerala), max 93.2 (Mizoram); ratio of extremes 11.7x",High,"Treat accident counts as NOT comparable across states (reporting-threshold hypothesis, unverified)",WARNING
+V024,population,State sum vs India total (see population verification rows),computed in verify_population.py,Low,None,PASS
+V025,population,Boundary mapping to accident data,J&K 2020 includes Ladakh; DNH+DD merged; Delhi=NCT of Delhi; Ladakh 2020 unavailable,Medium,Explicit sums documented in comparability_notes,WARNING
+V026,population,Vintage / nature,Projection (2019 Technical Group); only 2011 is census; 2020-24 are projections from 2011 base,High,Disclose in every rate; rates are proxies,WARNING
+V027,population,Reference date vs event period,"Accidents/deaths are calendar-year totals, so the 1 July (mid-year) projection is the primary denominator (Table 11); 1 March (Table 8) is retained as sensitivity",Low,Documented choice; sensitivity in this table,PASS
+V028,population,Effect of 1 March (sensitivity) vs 1 July (primary) denominator on 2024 deaths/100k,max abs change 2.29% (Dadra & Nagar Haveli and Daman & Diu); median 0.24%,Low,Primary = 1 July; March retained in state_year_fact.csv for sensitivity,PASS
+V029,population,"Max rank shift in 2024 deaths/100k, 1 July vs 1 March denominator",1 places,Low,None,PASS
+V030,cities,Unique cities / duplicate city-year,50 cities; duplicates=0,Low,None,PASS
+V031,cities,Sum of cities vs supplied 'Total' row 2023 Accidents,"sum=81,144; supplied=81,144; diff=0",Low,None,PASS
+V032,cities,Sum of cities vs supplied 'Total' row 2023 Killed,"sum=17,255; supplied=17,255; diff=0",Low,None,PASS
+V033,cities,Sum of cities vs supplied 'Total' row 2023 Injured,"sum=73,476; supplied=73,476; diff=0",Low,None,PASS
+V034,cities,Sum of cities vs supplied 'Total' row 2024 Accidents,"sum=82,127; supplied=82,127; diff=0",Low,None,PASS
+V035,cities,Sum of cities vs supplied 'Total' row 2024 Killed,"sum=17,186; supplied=17,186; diff=0",Low,None,PASS
+V036,cities,Sum of cities vs supplied 'Total' row 2024 Injured,"sum=75,056; supplied=75,056; diff=0",Low,None,PASS
+V037,cities,Supplied ranks vs recomputed (min-tie method),1 differences e.g. ['Surat 2023 reported_killed: supplied 24 vs recomputed 23'],Low,Recompute ranks; supplied ties use different convention,WARNING
+V038,cities,Coverage,"50 'million-plus' cities (catalogue description; MoRTH report Section 6). National share = 16.8% of accidents, 9.7% of deaths (2024); city boundary definition and census vintage not seen",High,Not representative of all cities; no city population in the package -> no rates,WARNING
+V039,cities / West Bengal,Reporting-format change,MoRTH report Section 10 (mirror copy) states West Bengal and Durgapur-Asansol 2024 data were recast from aggregated e-DAR data because prescribed formats were not furnished,Medium,West Bengal 2022-24 change and Asansol-Durgapur 2023-24 change flagged as lower confidence,WARNING
+V040,cities,Overlap with state totals,"Delhi city = Delhi state in both accidents (5,657) and killed (1,551) in 2024; Chandigarh city = Chandigarh UT (169 / 75)",High,Never sum city and state tables; treat Delhi/Chandigarh as city=UT,WARNING
+V041,collision,Category sum vs total 2023 accidents,"sum=480,583; total=480,583; diff=0",Low,None,PASS
+V042,collision,Category sum vs total 2023 killed,"sum=172,890; total=172,890; diff=0",Low,None,PASS
+V043,collision,Category sum vs total 2023 injured,"sum=462,825; total=462,825; diff=0",Low,None,PASS
+V044,collision,Category sum vs total 2024 accidents,"sum=487,707; total=487,707; diff=0",Low,None,PASS
+V045,collision,Category sum vs total 2024 killed,"sum=177,175; total=177,175; diff=0",Low,None,PASS
+V046,collision,Category sum vs total 2024 injured,"sum=471,441; total=471,441; diff=0",Low,None,PASS
+V047,collision,Supplied % shares vs recomputed (tol 0.06pp),0 mismatches [],Low,None,PASS
+V048,collision,Supplied % change vs recomputed (tol 0.15pp),0 mismatches [],Low,None,PASS
+V049,violation,Category sum vs total 2023 accidents,"sum=480,583; total=480,583; diff=0",Low,None,PASS
+V050,violation,Category sum vs total 2023 killed,"sum=172,890; total=172,890; diff=0",Low,None,PASS
+V051,violation,Category sum vs total 2023 injured,"sum=462,825; total=462,825; diff=0",Low,None,PASS
+V052,violation,Category sum vs total 2024 accidents,"sum=487,707; total=487,707; diff=0",Low,None,PASS
+V053,violation,Category sum vs total 2024 killed,"sum=177,175; total=177,175; diff=0",Low,None,PASS
+V054,violation,Category sum vs total 2024 injured,"sum=471,441; total=471,441; diff=0",Low,None,PASS
+V055,violation,Supplied % shares vs recomputed (tol 0.06pp),0 mismatches [],Low,None,PASS
+V056,violation,Supplied % change vs recomputed (tol 0.15pp),0 mismatches [],Low,None,PASS
+V057,collision,Total accidents 2023 vs state-file All India,"480,583 vs 480,583",Low,None,PASS
+V058,collision,Total killed 2023 vs state-file All India,"172,890 vs 172,890",Low,None,PASS
+V059,violation,Total accidents 2023 vs state-file All India,"480,583 vs 480,583",Low,None,PASS
+V060,violation,Total killed 2023 vs state-file All India,"172,890 vs 172,890",Low,None,PASS
+V061,collision,Total accidents 2024 vs state-file All India,"487,707 vs 487,707",Low,None,PASS
+V062,collision,Total killed 2024 vs state-file All India,"177,175 vs 177,175",Low,None,PASS
+V063,violation,Total accidents 2024 vs state-file All India,"487,707 vs 487,707",Low,None,PASS
+V064,violation,Total killed 2024 vs state-file All India,"177,175 vs 177,175",Low,None,PASS
+V065,collision+violation,Injured total 2023 & 2024 identical across the two files,"collision 462,825/471,441; violation 462,825/471,441",Low,None,PASS
+V066,collision,Mutual exclusivity of categories,"Category sums equal total => treated as a single-assignment classification per accident (inferred, not documented). 'Others' 14-16% of accidents",Medium,Do not interpret 'Others'; document inference,WARNING
+V067,violation,Mutual exclusivity / causal meaning,"Categories sum to total, so each accident carries ONE recorded violation; over-speeding = ~71% suggests a default/primary-cause coding practice (hypothesis, unverified)",High,No causal claims; do not compare violation shares to enforcement,WARNING
+V068,safety-device,Drivers + Passenger = Total (4 columns),max abs diff 0.0,Low,None,PASS
+V069,safety-device,Supplied % shares vs recomputed,"Driver share: helmet killed 72.9%, helmet injured 62.3%, belt killed 51.8%, belt injured 42.2%",Low,None,PASS
+V070,safety-device,Categories 'with device' / 'unknown status' present?,"ABSENT: file has only 'No helmet' / 'No seat belt' columns. No users-of-device count, no unknown count, no denominator of victims by vehicle type",Critical,"Cannot compute helmet/belt usage rates, effectiveness, or known-vs-unknown shares",FAIL
+V071,safety-device,Year/definition metadata,No year column in file (2024 per report table title); 'Drivers'/'Passenger' not defined by vehicle type in the text read; denominators absent,High,Present only as recorded counts; flag definition gap,WARNING
+V072,safety-device,Denominator comparison with total deaths 2024,"no-helmet killed 54,122 = 30.5% of all 1,77,175 deaths; no-belt killed 14,466 = 8.2% (denominator includes pedestrians, cyclists, etc.)",Medium,"State as 'share of ALL recorded deaths', never as share of two-wheeler / car occupants",WARNING
+V073,population,"Table 8 vs Table 21 (same PDF), 38 areas x 6 anchor years",228 comparisons (38 areas); exact=210; differ by 1 thousand=18 (Chandigarh 2011; Goa 2011; Daman & Diu 2021; Lakshadweep 2016; Puducherry 2021; Sikkim 2036; Arunachal Pradesh 2031; Nagaland 2031; Manipur 2036; Meghalaya 2036; Dadra & Nagar Haveli 2036; Goa 2026; Goa 2031; Daman & Diu 2036; Lakshadweep 2031; Lakshadweep 2036; Andaman & Nicobar Islands 2031; Andaman & Nicobar Islands 2036); differ by >1=0; unmatched areas=0,Low,Report-internal rounding of 1 thousand is tolerated; investigate anything larger,PASS
+V074,population,Table 8 (1 March): persons = male + female,max abs difference 1 thousand over 988 rows,Low,Rounding of 1 tolerated,PASS
+V075,population,"Table 8 (1 March): sum of 37 states/UTs vs India, 2011-2036",max abs difference 3 thousand,Low,Tolerance 3 thousand,PASS
+V076,population,Table 8 (1 March): row coverage,988 rows = 38 areas x 26 years,Low,Expect 38 x 26 = 988,PASS
+V077,population,Table 11 (1 July): persons = male + female,max abs difference 1 thousand over 988 rows,Low,Rounding of 1 tolerated,PASS
+V078,population,"Table 11 (1 July): sum of 37 states/UTs vs India, 2011-2036",max abs difference 38 thousand (0.003% of India); states sum is BELOW the printed India total in every year; see Telangana interpolation check,Low,"Report-internal inconsistency, not an extraction error (page images for India/J&K/HP/DD/DNH/Goa/Telangana/Ladakh inspected); immaterial for rates",WARNING
+V079,population,Table 11 (1 July): row coverage,988 rows = 38 areas x 26 years,Low,Expect 38 x 26 = 988,PASS
+V080,population,"1 July minus 1 March population, 2020-2024 (all areas)",median 0.26%; max 3.41% (Daman & Diu 2021); July >= March in 190 of 190 rows,Low,Primary = 1 July; March kept as sensitivity,PASS
+V081,population,"1 July series vs linear interpolation of the 1 March series (122/365 of the way to next March), 2011-2035","876 of 950 area-years within 3 thousand; areas with larger deviations: India (25 yrs, mean -11.2 thousand); Manipur (2 yrs, mean -3.0 thousand); Meghalaya (6 yrs, mean -3.0 thousand); Telangana (25 yrs, mean -14.9 thousand); Tripura (16 yrs, mean -3.3 thousand); max relative deviation 2020-24 across all areas = 0.979%",Low,Deviations are properties of the printed report series (Telangana 2020-24 July values re-read on page image 98); effect on any 2020-24 rate is bounded by max_rel_dev in the Result,WARNING
+V082,population,"Visual page-image checks logged (assistant-inspected, not regenerated by code)","7 page images inspected: pdf pages 47, 57, 59, 86, 96, 98, 263; pages not inspected visually rely on the automated checks above",Medium,Re-inspect remaining Table 8/11 pages before external publication,WARNING
+V083,all CSVs,Local MD5 equals MD5 published on catalogue page,6 of 6 match,Low,A match shows the file is byte-identical to the catalogue copy; it does NOT verify the figures against MoRTH,PASS
+V084,report cross-check,Supplied CSV vs transcribed Table 1.5 (report p.11),60 of 60 cells equal,Low,Transcription is by the assistant from a mirror copy of the report; not machine-extracted; morth.gov.in not opened,PASS
+V085,report cross-check,Supplied CSV vs transcribed Table 3.1 (report p.42),42 of 42 cells equal,Low,Transcription is by the assistant from a mirror copy of the report; not machine-extracted; morth.gov.in not opened,PASS
+V086,report cross-check,Supplied CSV vs transcribed Table 3.3 (report p.44),12 of 12 cells equal,Low,Transcription is by the assistant from a mirror copy of the report; not machine-extracted; morth.gov.in not opened,PASS
+V087,report cross-check,"Supplied-CSV-derived values vs MoRTH report text statements (state counts, 16.8%/9.7% city share, severity chart values)",15 of 15 equal (S1-S15),Low,Report severity chart reproduces our reported fatality-to-accident ratio exactly (one decimal),PASS
+V088,report cross-check,"MoRTH national death risk 2024 (12.6 per lakh; MoRTH population 1,400,754 thousand) vs ours","ours: 1 July (primary): 12.63 (July), 1 March (sensitivity): 12.67 (March) per 100k; MoRTH's denominator equals neither Table 8 nor Table 11 value for India 2024 and its derivation was not seen",Low,Report as a consistency note only; do not treat as verification of our denominator,WARNING
+V089,safety-device,Supplied totals vs MoRTH Table 3.3 (all 12 cells),12 of 12 equal,Low,Source-matched to the report table via mirror copy,PASS
+V090,safety-device,Cross-source reconciliation of national no-helmet / no-seat-belt deaths,overall=UNRESOLVED; sources: SD1=MATCH; SD2=NOT_APPLICABLE (no comparable national total); SD3=MATCH; SD4=DIFFERS; SD5=NOT_TESTED; SD6=NOT_TESTED,High,"Do not present 54,122 / 14,466 as a fully reconciled official figure. Annexure 37/38 not retrieved; the tables the project owner refers to were not supplied; oral Jan-2025 ministerial figures (~30,000-32,000) differ materially and are unexplained",WARNING

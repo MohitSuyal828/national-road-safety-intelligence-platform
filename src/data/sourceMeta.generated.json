@@ -1,0 +1,37 @@
+{
+ "package": "road_safety_platform_mvp_v3_2.zip",
+ "filesUsed": [
+  "data_dictionary.csv",
+  "findings_catalogue.csv",
+  "priority_framework_2024.csv",
+  "priority_parameters.csv",
+  "source_registry.csv",
+  "state_year_fact.csv",
+  "validation_table.csv"
+ ],
+ "sha256": {
+  "data_dictionary.csv": "cc37f11866219b9141de31eb8edd16357c29ff04bcfa0c4c09a9541abc846878",
+  "findings_catalogue.csv": "0f8a011480b8949f3429ad273d2a352e43481eaeaca3f63c6f1cca703c7d1e7c",
+  "priority_framework_2024.csv": "e66cb624cf3b4557f1ccbd4188a39b54836c1d71b442f7140ee6a0e22991d315",
+  "priority_parameters.csv": "1c85425bdc0bc06fd8d9b703755f2448a627a8cdc56853f5961ae829e14f2f8f",
+  "source_registry.csv": "5158991872b8c681508b7545fdc66abd68575eaeff60545d7ba83d311e49f228",
+  "state_year_fact.csv": "06c5ac16e088fba7a8ebcab668d48a01622868e351aa189e04e78f9b045795b0",
+  "validation_table.csv": "23f61237a341d81956560145486dd202c9c8ec4927d215cd70e2aeee53c3bcfa"
+ },
+ "validationSummary": {
+  "PASS": 69,
+  "WARNING": 20,
+  "FAIL": 1
+ },
+ "leadCount": 28,
+ "leadCountByOrigin": {
+  "findings_catalogue.csv": 22,
+  "priority_framework_2024.csv": 5,
+  "state_year_fact.csv": 1
+ },
+ "notes": [
+  "All figures are reported counts from the supplied MoRTH-derived open-data files, as validated in the source project.",
+  "Sources are catalogue-attributed and hash-confirmed. They have NOT been independently verified at the primary government source.",
+  "Population denominators are 2019-vintage projections, not census counts."
+ ]
+}
