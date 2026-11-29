@@ -12,10 +12,7 @@ import {
   canManageSiteStatus,
   canProgressAction,
   canRecordFinding,
-<<<<<<< HEAD
   canAssignTo,
-=======
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
   canRegisterSite,
   canReopen,
   canReview,
@@ -25,10 +22,7 @@ import {
   canViewInvestigation,
   OWNER_CANDIDATE_ROLES,
 } from './permissions';
-<<<<<<< HEAD
 import { ROLE_LABEL } from './constants';
-=======
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
 import type {
   ActionItem,
   Activity,
@@ -186,22 +180,15 @@ function recompute(db: Db, ctx: Ctx, actor: Profile, inv: Investigation) {
   inv.updatedAt = ctx.now.toISOString();
 }
 
-<<<<<<< HEAD
 function checkOwner(db: Db, ownerId: string, label: string, actor: Profile) {
-=======
-function checkOwner(db: Db, ownerId: string, label = 'Owner') {
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
   const p = db.profiles.find((x) => x.id === ownerId);
   if (!p) throw invalid(`${label} must be selected.`);
   if (!OWNER_CANDIDATE_ROLES.includes(p.role)) {
     throw invalid(`${p.name} is a ${p.role === 'verifier' ? 'Verifier' : 'user'} and cannot be an owner. Verifiers stay independent of the work they verify.`);
   }
-<<<<<<< HEAD
   if (!canAssignTo(actor, p)) {
     throw forbidden(`You cannot assign work to ${p.name}: a ${ROLE_LABEL[p.role]} has more authority than your role (${ROLE_LABEL[actor.role]}). Ask a Coordinator or Administrator.`);
   }
-=======
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
 }
 
 function checkDue(due: string, ctx: Ctx, label = 'Due date') {
@@ -247,11 +234,7 @@ export function applyCommand(prev: Db, actorIn: Profile, cmd: Command, ctx: Ctx)
       need('Description', description, 10);
       need('Investigation question', question, 10);
       need('Why further verification is required', whyVerify, 10);
-<<<<<<< HEAD
       checkOwner(db, cmd.ownerId, 'Owner', actor);
-=======
-      checkOwner(db, cmd.ownerId);
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
       checkPriority(cmd.priority);
       need('Reason for the priority', priorityReason, 5);
       checkDue(cmd.dueDate, ctx);
@@ -307,11 +290,7 @@ export function applyCommand(prev: Db, actorIn: Profile, cmd: Command, ctx: Ctx)
       if (p.district !== undefined) inv.district = text(p.district);
       if (p.locationText !== undefined) inv.locationText = text(p.locationText);
       if (p.ownerId !== undefined && p.ownerId !== inv.ownerId) {
-<<<<<<< HEAD
         checkOwner(db, p.ownerId, 'Owner', actor);
-=======
-        checkOwner(db, p.ownerId);
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
         changes.push(`owner (${nameOf(db, inv.ownerId)} to ${nameOf(db, p.ownerId)})`);
         inv.ownerId = p.ownerId;
       }
@@ -515,11 +494,7 @@ export function applyCommand(prev: Db, actorIn: Profile, cmd: Command, ctx: Ctx)
       const title = text(cmd.title), description = text(cmd.description);
       need('Action title', title, 5);
       need('What needs to be done', description, 10);
-<<<<<<< HEAD
       checkOwner(db, cmd.ownerId, 'Action owner', actor);
-=======
-      checkOwner(db, cmd.ownerId, 'Action owner');
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
       checkPriority(cmd.priority);
       checkDue(cmd.dueDate, ctx);
       db.counters.act += 1;
@@ -547,11 +522,7 @@ export function applyCommand(prev: Db, actorIn: Profile, cmd: Command, ctx: Ctx)
       if (p.title !== undefined && text(p.title) !== a.title) { need('Action title', text(p.title), 5); a.title = text(p.title); changes.push('title'); }
       if (p.description !== undefined && text(p.description) !== a.description) { need('What needs to be done', text(p.description), 10); a.description = text(p.description); changes.push('description'); }
       if (p.ownerId !== undefined && p.ownerId !== a.ownerId) {
-<<<<<<< HEAD
         checkOwner(db, p.ownerId, 'Action owner', actor);
-=======
-        checkOwner(db, p.ownerId, 'Action owner');
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
         changes.push(`owner (${nameOf(db, a.ownerId)} to ${nameOf(db, p.ownerId)})`);
         a.ownerId = p.ownerId;
       }

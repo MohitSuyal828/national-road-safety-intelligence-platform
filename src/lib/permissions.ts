@@ -10,7 +10,6 @@ export const OWNER_CANDIDATE_ROLES: Role[] = ['admin', 'coordinator', 'inspector
 
 export const isManager = (u: Profile) => MANAGER_ROLES.includes(u.role);
 
-<<<<<<< HEAD
 /**
  * Authority ranking used for ASSIGNMENT only. Work may be handed down or across, never up:
  * a person cannot make someone with more authority than themselves the owner of a case or an action.
@@ -27,8 +26,6 @@ export function assignableProfiles(actor: Profile, profiles: Profile[], keep?: s
   return profiles.filter((p) => p.id === keep || canAssignTo(actor, p));
 }
 
-=======
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
 export function canCreateInvestigation(u: Profile): boolean {
   return isManager(u);
 }

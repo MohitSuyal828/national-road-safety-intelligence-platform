@@ -149,11 +149,7 @@ describe('verification cannot be bypassed', () => {
   });
   it('an administrator who submitted the work cannot verify it themselves', () => {
     let { db, inv } = caseWithAction();
-<<<<<<< HEAD
     db = run(db, 'u-admin', { type: 'action.create', investigationId: inv, title: 'Admin-owned action here', description: 'Action owned by the administrator.', ownerId: 'u-admin', dueDate: addDaysISO(today, 5), priority: 'low' }, 20).db;
-=======
-    db = run(db, 'u-coord', { type: 'action.create', investigationId: inv, title: 'Admin-owned action here', description: 'Action owned by the administrator.', ownerId: 'u-admin', dueDate: addDaysISO(today, 5), priority: 'low' }, 20).db;
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
     const act = db.actions.at(-1)!.id;
     db = run(db, 'u-admin', { type: 'action.start', id: act }, 21).db;
     db = run(db, 'u-admin', { type: 'file.add', file: { id: 'f-admin', actionId: act, name: 'e.pdf', mime: 'application/pdf', size: 1, purpose: 'completion_evidence', storagePath: 'p' } }, 22).db;
@@ -362,7 +358,6 @@ describe('exports and demo data', () => {
     assert.ok(w2.overdueActions.length >= 1, 'seed includes an overdue action');
   });
 });
-<<<<<<< HEAD
 
 describe('assignment authority: work can be handed down or across, never up', () => {
   const act = (inv: string, ownerId: string) => ({ type: 'action.create', investigationId: inv, title: 'Check the registration note', description: 'Obtain the registration note from the unit.', ownerId, dueDate: addDaysISO(today, 7), priority: 'medium' }) as Command;
@@ -406,5 +401,3 @@ describe('assignment authority: work can be handed down or across, never up', ()
     assert.equal(db.actions.length, before.a); assert.equal(db.activity.length, before.h);
   });
 });
-=======
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6

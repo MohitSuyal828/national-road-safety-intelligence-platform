@@ -1,11 +1,7 @@
 import { useState } from 'react';
 import { PRIORITIES, PRIORITY_LABEL, ROLE_LABEL } from '../lib/constants';
 import { addDaysISO, dueLabel, formatDate, formatDateTime, todayISO } from '../lib/dates';
-<<<<<<< HEAD
 import { canCancelAction, canCreateAction, canManageAction, canProgressAction, canReview, canSubmitCompletion, assignableProfiles } from '../lib/permissions';
-=======
-import { canCancelAction, canCreateAction, canManageAction, canProgressAction, canReview, canSubmitCompletion, OWNER_CANDIDATE_ROLES } from '../lib/permissions';
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
 import { isActionOverdue, latestSubmission } from '../lib/selectors';
 import { futureDate, hasErrors, pastDate, req, type Errors } from '../lib/validate';
 import type { ActionItem, Investigation, Priority } from '../lib/types';
@@ -181,19 +177,11 @@ function CancelModal({ a, onClose }: { a: ActionItem; onClose: () => void }) {
 }
 
 function ActionFormModal({ open, onClose, inv, edit }: { open: boolean; onClose: () => void; inv: Investigation; edit?: ActionItem }) {
-<<<<<<< HEAD
   const { db, user, run } = useApp();
   const [f, setF] = useState({ title: edit?.title ?? '', description: edit?.description ?? '', ownerId: edit?.ownerId ?? '', dueDate: edit?.dueDate ?? addDaysISO(todayISO(), 7), priority: (edit?.priority ?? 'medium') as Priority });
   const [errors, setErrors] = useState<Errors>({}); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
   const set = (k: keyof typeof f, v: string) => setF((p) => ({ ...p, [k]: v }));
   const owners = db && user ? assignableProfiles(user, db.profiles, edit?.ownerId) : [];
-=======
-  const { db, run } = useApp();
-  const [f, setF] = useState({ title: edit?.title ?? '', description: edit?.description ?? '', ownerId: edit?.ownerId ?? '', dueDate: edit?.dueDate ?? addDaysISO(todayISO(), 7), priority: (edit?.priority ?? 'medium') as Priority });
-  const [errors, setErrors] = useState<Errors>({}); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
-  const set = (k: keyof typeof f, v: string) => setF((p) => ({ ...p, [k]: v }));
-  const owners = db?.profiles.filter((p) => OWNER_CANDIDATE_ROLES.includes(p.role)) ?? [];
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
   const go = async () => {
     const er: Errors = {};
     req(er, 'title', 'Action title', f.title, 5); req(er, 'description', 'What needs to be done', f.description, 10);

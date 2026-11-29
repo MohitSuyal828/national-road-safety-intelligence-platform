@@ -1,14 +1,11 @@
 # Changelog
 
-<<<<<<< HEAD
 ## 0.3.1 (permission audit)
 - FIXED: a case-owning Action Owner (or any non-manager) could assign actions upward to the Administrator or a Coordinator. New rule: work goes down or across, never up. Enforced in `permissions.ts`, the workflow engine, the owner dropdowns and the database (migration `0004_assignment_authority.sql`).
 - FIXED (live mode only): editing a case or an action's owner, deadline, priority, title or description crashed in the database with "malformed array literal" (migration `0005_fix_update_functions.sql`).
 - Added `docs/PERMISSIONS.md` (full role matrix) and `supabase/tests/` (local PostgreSQL harness, 19 checks, including a mutation check proving the tests fail without 0004).
 - Tests: 51 unit (7 new), 29 e2e steps (1 new). One existing test changed: it relied on a Coordinator assigning to the Administrator.
 
-=======
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
 ## 0.3.0 (visual redesign, no change to workflow or permissions)
 - New visual identity: asphalt-dark shell with a single road-marking yellow accent; Barlow / Barlow Condensed fonts, self-hosted in `src/assets/fonts` (SIL OFL), so no external font request.
 - Login: dark hero with the seven-stage case journey drawn as a road, avatar role cards.

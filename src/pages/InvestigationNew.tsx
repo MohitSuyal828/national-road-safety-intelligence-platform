@@ -2,11 +2,7 @@ import { useMemo, useState } from 'react';
 import { INDIAN_STATES_UTS, NOT_CAUSAL_NOTICE, PRIORITIES, PRIORITY_LABEL, ROLE_LABEL } from '../lib/constants';
 import { addDaysISO, todayISO } from '../lib/dates';
 import { getLead, LEADS, leadToSnapshot } from '../lib/leads';
-<<<<<<< HEAD
 import { canCreateInvestigation, assignableProfiles } from '../lib/permissions';
-=======
-import { canCreateInvestigation, OWNER_CANDIDATE_ROLES } from '../lib/permissions';
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
 import { Link, navigate, useRoute } from '../lib/router';
 import { futureDate, hasErrors, req, type Errors } from '../lib/validate';
 import type { Priority } from '../lib/types';
@@ -34,11 +30,7 @@ export function InvestigationNew() {
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
-<<<<<<< HEAD
   const owners = useMemo(() => (db && user ? assignableProfiles(user, db.profiles) : []), [db, user]);
-=======
-  const owners = useMemo(() => db?.profiles.filter((p) => OWNER_CANDIDATE_ROLES.includes(p.role)) ?? [], [db]);
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
   if (!db || !user) return null;
   if (!canCreateInvestigation(user)) return <EmptyState title="You cannot create investigations" text="Only a Coordinator or Administrator can open a case. Tell your coordinator about this concern, or file a field report." action={<LinkButton href="/sites">Go to Sites & Field Reports</LinkButton>} />;
 

@@ -2,11 +2,7 @@ import { useState } from 'react';
 import { CLOSE_REASON_LABEL, INV_STATUS_HELP, INDIAN_STATES_UTS, NOTE_TYPE_LABEL, PRIORITIES, PRIORITY_LABEL, ROLE_LABEL, NOT_CAUSAL_NOTICE } from '../lib/constants';
 import { dueLabel, formatDate, formatDateTime } from '../lib/dates';
 import {
-<<<<<<< HEAD
   canAddNote, canCloseWith, canEditInvestigation, canReassign, canRecordFinding, canReopen, canUploadToInvestigation, canViewInvestigation, assignableProfiles,
-=======
-  canAddNote, canCloseWith, canEditInvestigation, canReassign, canRecordFinding, canReopen, canUploadToInvestigation, canViewInvestigation, OWNER_CANDIDATE_ROLES,
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
 } from '../lib/permissions';
 import { Link, navigate, useRoute } from '../lib/router';
 import { isInvestigationOverdue } from '../lib/selectors';
@@ -297,11 +293,7 @@ function EditModal({ inv, onClose }: { inv: Investigation; onClose: () => void }
         </div>
         {manage ? (
           <div className="grid gap-4 sm:grid-cols-2">
-<<<<<<< HEAD
             <Field label="Owner"><Select value={f.ownerId} onChange={(e) => set('ownerId', e.target.value)}>{assignableProfiles(user, db.profiles, inv.ownerId).map((p) => <option key={p.id} value={p.id}>{p.name} · {ROLE_LABEL[p.role]}</option>)}</Select></Field>
-=======
-            <Field label="Owner"><Select value={f.ownerId} onChange={(e) => set('ownerId', e.target.value)}>{db.profiles.filter((p) => OWNER_CANDIDATE_ROLES.includes(p.role)).map((p) => <option key={p.id} value={p.id}>{p.name} · {ROLE_LABEL[p.role]}</option>)}</Select></Field>
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
             <Field label="Due date" error={errors.dueDate}><TextInput type="date" value={f.dueDate} onChange={(e) => set('dueDate', e.target.value)} /></Field>
             <Field label="Priority"><Select value={f.priority} onChange={(e) => set('priority', e.target.value)}>{PRIORITIES.map((p) => <option key={p} value={p}>{PRIORITY_LABEL[p]}</option>)}</Select></Field>
             <Field label="Reason for priority" error={errors.priorityReason} hint={f.priority !== inv.priority ? 'Required because the priority changed.' : undefined}><TextInput value={f.priorityReason} onChange={(e) => set('priorityReason', e.target.value)} /></Field>
