@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Barlow"; font-weight: 400; font-style: normal; font-display: swap; src: url("./assets/fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-style: normal; font-display: swap; src: url("./assets/fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-style: normal; font-display: swap; src: url("./assets/fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("./assets/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("./assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+
+@theme {
+  /* Body: Barlow. Display and big numbers: Barlow Condensed (highway-signage proportions). */
+  --font-sans: Barlow, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", Barlow, ui-sans-serif, system-ui, sans-serif;
+
+  /* Asphalt: the dark surfaces (sidebar, hero) */
+  --color-asphalt-950: #080e1a;
+  --color-asphalt-900: #0b1220;
+  --color-asphalt-800: #0e1726;
+  --color-asphalt-700: #172236;
+  --color-asphalt-600: #22304a;
+  /* Road-marking yellow: the one accent (primary action, active marker) */
+  --color-signal-300: #ffd75e;
+  --color-signal-400: #ffc20e;
+  --color-signal-500: #f0ae00;
+
+  --color-ink: #0e1726;
+  --color-ink-soft: #4a586d;
+  --color-paper: #f3f5f8;
+
+  /* Brand (links, focus, info): signal teal-blue */
+  --color-brand-50: #e8f6f9;
+  --color-brand-100: #c7e8ee;
+  --color-brand-500: #0e8aa3;
+  --color-brand-600: #0a7490;
+  --color-brand-700: #085b73;
+  --color-brand-800: #08475a;
+}
+
+html, body, #root { height: 100%; }
+body { @apply text-ink antialiased; background: var(--color-paper); font-family: var(--font-sans); font-size: 16px; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 2px; border-radius: 6px; }
+.font-display { font-family: var(--font-display); letter-spacing: 0.005em; }
+.num { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+
+/* Road-lane texture: dashed centre line used on hero surfaces */
+.lane { background-image: repeating-linear-gradient(90deg, rgba(255,194,14,.95) 0 22px, transparent 22px 44px); background-size: 44px 3px; background-repeat: repeat-x; }
+.asphalt-grain { background-image: radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px); background-size: 14px 14px; }
+
+/* One orchestrated moment: the centre line drives forward once on load */
+@keyframes drive { from { background-position-x: 0; } to { background-position-x: 44px; } }
+@keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.drive { animation: drive 1.2s linear infinite; }
+.bar-rise { transform-origin: bottom; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+.bar-grow { transform-origin: left; animation: grow .8s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .drive, .bar-rise, .bar-grow { animation: none !important; } * { scroll-behavior: auto !important; } }
+
+/* Print: show only the case report */
+@media print {
+  @page { size: A4; margin: 16mm; }
+  body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-break { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+.print-only { display: none; }

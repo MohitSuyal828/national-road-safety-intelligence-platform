@@ -1,0 +1,30 @@
+table,field,meaning,unit,transformation,source,limitation
+state_year_fact.csv,state_ut_original,Label exactly as in source,text,none,accidents/fatalities CSV,'J & K #' retains footnote marker
+state_year_fact.csv,state_ut_standardized,Cleaned label (J & K # -> Jammu & Kashmir; Delhi -> NCT of Delhi),text,label mapping,derived,DNH&DD kept as merged unit
+state_year_fact.csv,year,Calendar year,int,,source,
+state_year_fact.csv,reported_accidents,Reported road accidents,count,Indian commas removed; NA->missing,states-road-accidents,Definition of 'accident' not given; reporting practice differs by state
+state_year_fact.csv,reported_fatalities,Reported persons killed,count,as above,states-fatalities,
+state_year_fact.csv,*_rank_as_supplied,Rank in source file,rank,none,source,Blank for Kerala/TN 2024 and Ladakh 2021; do not use
+state_year_fact.csv,*_rank_recomputed,"Rank within year, descending, ties=min",rank,computed,derived,Missing values unranked
+state_year_fact.csv,population_estimate,PRIMARY denominator: projected total population on 1 July of the year,persons,Table 11 '000 x 1000; J&K 2020 + Ladakh; DNH + Daman&Diu summed,NCP 2019 Table 11 (printed pp.82-94),"Projection, not census; chosen because events are calendar-year totals"
+state_year_fact.csv,population_estimate_1march,SENSITIVITY denominator: projected population on 1 March,persons,"Table 8 '000 x 1000, same mapping",NCP 2019 Table 8 (printed pp.43-55),Projection
+state_year_fact.csv,deaths_per_100000_population,reported_fatalities / population_estimate (1 July) x 100000,rate,computed,derived,"Population-burden proxy, NOT exposure-adjusted risk"
+state_year_fact.csv,accidents_per_100000_population,reported_accidents / population_estimate x 100000,rate,computed,derived,Affected by state reporting practice
+state_year_fact.csv,*_1march,Same rates using the 1 March denominator,rate,computed,derived,Sensitivity
+state_year_fact.csv,reported_fatalities_per_100_reported_accidents,fatalities / accidents x 100 (MoRTH calls this 'accident severity'),ratio,computed; missing if accidents=0,derived,"Reported ratio, NOT crash lethality"
+state_year_fact.csv,share_of_national_*_pct,state value / supplied All-India total x 100,percent,computed,derived,
+state_year_fact.csv,validation_status / comparability_notes,"PASS, WARNING_BOUNDARY or MISSING_SOURCE_VALUE; free-text notes",text,,derived,
+city_year_fact.csv,reported_accidents/killed/injured,"Counts for 50 million-plus cities, 2023-24",count,commas removed,cities csv,Selection = million-plus cities; no populations
+city_year_fact.csv,city_original / city_standardized,Source label / corrected spelling,text,fix list in pipeline.py,derived,Standardisation is a judgement: verify
+city_year_fact.csv,killed_per_100_accidents,killed/accidents x 100,ratio,computed,derived,Reporting-practice sensitive
+"collision_category.csv, violation_category.csv",accidents/killed/injured,Counts by category and year,count,share rows moved to share_* columns; total row flagged is_total_row,source,Total rows must not be summed with categories
+"collision_category.csv, violation_category.csv",share_*_pct_supplied / pct_change_*_supplied,Source-supplied shares and 2023->24 change,percent,kept as supplied,source,Rounded in source
+safety_device.csv,row_type,count / total / percentage_share_row,text,,source,Share rows must not be added to counts
+safety_device.csv,"device,status,outcome,value",helmet|seat_belt; 'not using'; killed|injured; value,count/pct,unpivoted,source,Only 'not using' recorded; no 'using' or 'unknown'
+safety_device_reconciliation.csv,comparison_status / overall_status_of_national_safety_device_totals,MATCH / DIFFERS / NOT_TESTED per source; overall UNRESOLVED unless every source tested and equal,text,computed from data/reference/safety_device_comparison_sources.csv,derived,UNRESOLVED means not presentable as a fully reconciled official figure
+priority_framework_2024.csv,pctile_FB/AB/RC/PA,"Percentile rank (0-1) on deaths, accidents, 2022-24 death change (scored if 2022 deaths>=100), deaths/100k",0-1,rank/N,derived,Analyst-chosen dimensions
+priority_framework_2024.csv,"screening_score_base, screening_rank_base",Weighted mean of available percentiles; weights in config/priority_config.json (FB .35 AB .15 RC .20 PA .30),0-1,missing dimension -> weights renormalised,derived,Screening aid only; not a probability; weights are analyst choices
+priority_framework_2024.csv,screening_tier_rule_based,"Top-quartile hits: >=3 Tier1, 2 Tier2, 1 Tier3, 0 Tier4",text,,derived,Thresholds are analyst choices
+priority_framework_2024.csv,"conf_flag_*, data_confidence",Separate data-confidence flags and High/Medium/Low from the count of flags,int/text,,derived,Never alters burden indicators or score
+priority_framework_2024.csv,"freq_top10, stability","Share of 10,000 random Dirichlet weight sets placing the unit in top 10; UNSTABLE if 20-80%",0-1,seed 42,derived,
+priority_parameters.csv,*,"Every analyst-chosen weight, threshold and flag definition used",mixed,exported from config,config,
