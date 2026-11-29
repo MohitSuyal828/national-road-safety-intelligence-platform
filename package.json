@@ -1,10 +1,6 @@
 {
   "name": "road-safety-action-desk",
-<<<<<<< HEAD
   "version": "0.3.1",
-=======
-  "version": "0.3.0",
->>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
   "private": true,
   "description": "Road Safety Action Desk: from road-safety evidence to accountable action.",
   "type": "module",
