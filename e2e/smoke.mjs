@@ -145,6 +145,7 @@ await step('Owner cannot see Verify and cannot submit before starting', async ()
   if (await card.getByRole('button', { name: /Submit completion/ }).count()) throw new Error('owner can submit before starting');
 });
 
+<<<<<<< HEAD
 await step('AUTHORITY: a case-owning Action Owner cannot assign work upward to the Administrator or a Coordinator', async () => {
   await page.goto(caseUrl + '?tab=actions');
   await page.getByRole('button', { name: '+ Create action' }).click(); // she owns this case, so the form is available
@@ -157,6 +158,8 @@ await step('AUTHORITY: a case-owning Action Owner cannot assign work upward to t
   await page.locator('[role=dialog]').getByRole('button', { name: 'Cancel' }).click();
 });
 
+=======
+>>>>>>> 8a3d709648c50fa255ca2816351dc93cb88dbec6
 await step('Owner starts, then submission without evidence is refused, with evidence it is accepted', async () => {
   const card = page.locator('article', { hasText: 'Obtain the written recording procedure' });
   await card.getByRole('button', { name: 'Start action' }).click();
